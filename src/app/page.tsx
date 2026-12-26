@@ -31,10 +31,10 @@ export const metadata = pageMeta({ description: site.summary, path: "/" });
 const mosaic = [
   { src: "/team/2023-the-answer-ajustes.webp", caption: "Mão na massa: ajustes na transmissão do The Answer, na oficina.", position: "50% 40%" },
   teamPhotos["2024-crescendo"][1],
-  teamPhotos["2025-reefscape"][1],
+  teamPhotos["2025-reefscape"][5],
   teamPhotos["2024-crescendo"][0],
   teamPhotos["2023-charged-up"][4],
-  teamPhotos["2025-reefscape"][2],
+  teamPhotos["2025-reefscape"][1],
   teamPhotos["2026-rebuilt"][1],
   teamPhotos["2024-crescendo"][3],
 ];

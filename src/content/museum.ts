@@ -224,6 +224,8 @@ export const rooms: Room[] = [
         name: "Ala São Paulo",
         pieces: [
           { src: "/team/2025-sp-arena.webp", r: 1.5, title: "A arena da Regional de São Paulo", frame: "tela", when: "Mar 2025" },
+          { src: "/team/2025-sp-troca-camisas.webp", r: 0.96, title: "Troca de camisas", note: "Com a Under Control #1156, no box.", frame: "polaroid", when: "Mar 2025" },
+          { src: "/team/2025-sp-recado.webp", r: P, title: "Deixando um recado", note: "Escrevendo no painel de outra equipe, na arquibancada.", frame: "moldura", when: "Mar 2025" },
           { src: "/team/2025-arak-lateral.webp", r: 0.56, title: "Arak, de lado", frame: "moldura", when: "Mar 2025" },
           { src: "/team/2025-sp-campo.webp", r: 1.5, title: "Em quadra", frame: "moldura", when: "Mar 2025" },
         ],
