@@ -11,7 +11,7 @@ import { TrophyShelf } from "@/components/graphics/TrophyShelf";
 import { awards } from "@/content/awards";
 import { SeasonExplorer, type ExplorerSeason } from "@/components/home/SeasonExplorer";
 import { RobotCard } from "@/components/robots/RobotCard";
-import { TankTails3D } from "@/components/robots/TankTails3D";
+import { RobotAssembly } from "@/components/robots/RobotAssembly";
 import { seasons } from "@/content/seasons";
 import { getRobot, robots } from "@/content/robots";
 import { seasonLogos, seasonPhotos } from "@/content/credits";
@@ -125,6 +125,9 @@ export default function Home() {
           </Reveal>
         </Container>
       </section>
+
+      {/* O primeiro robô, montado peça por peça com a rolagem */}
+      <RobotAssembly />
 
       {/* Neste dia: só aparece quando uma competição faz aniversário nestes dias */}
       <section>
@@ -262,25 +265,6 @@ export default function Home() {
                 </RevealItem>
               ))}
           </RevealGroup>
-
-          {/* O primeiro robô em 3D, repetindo a jogada da Charged Up */}
-          <Reveal className="relative isolate mt-12 grid items-center gap-4 overflow-hidden rounded-xl border border-line bg-surface px-6 pt-8 sm:px-10 lg:grid-cols-[1fr_1.4fr] lg:py-4">
-            <div
-              aria-hidden
-              className="absolute inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(#9e19b8_1px,transparent_1px),linear-gradient(90deg,#9e19b8_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(ellipse_at_70%_60%,#000_30%,transparent_75%)]"
-            />
-            <div>
-              <p className="kicker">Onde tudo começou</p>
-              <h3 className="heading mt-2 text-4xl">Tank Tails, 2023</h3>
-              <p className="mt-3 max-w-sm leading-relaxed text-muted">
-                O primeiro robô da raposa, pegando o cone e pontuando na haste como na Charged Up. Arraste para girar.
-              </p>
-              <Link href="/robots/tank-tails" className="text-link mt-4 inline-block">
-                Conheça o Tank Tails →
-              </Link>
-            </div>
-            <TankTails3D className="aspect-[16/10] w-full" />
-          </Reveal>
         </Container>
       </section>
 
