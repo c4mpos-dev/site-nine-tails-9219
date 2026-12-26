@@ -76,7 +76,7 @@ export function HeroTeam({ photos, children }: { photos: HeroPhoto[]; children: 
           alt={current.alt}
           fill
           sizes="100vw"
-          loading="lazy"
+          loading="eager"
           className={cn("object-cover", !reduce && "animate-[hero-kenburns_9s_ease-out_both]")}
           style={{ objectPosition: current.position ?? "center" }}
         />

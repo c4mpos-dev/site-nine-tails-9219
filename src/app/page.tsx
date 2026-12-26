@@ -77,7 +77,7 @@ export default function Home() {
     <>
       {/* Topo: a equipe inteira, uma foto por temporada */}
       <HeroTeam photos={heroTeamPhotos}>
-        <Container className="flex min-h-[72svh] flex-col justify-end pb-24 pt-24 sm:min-h-[85vh] sm:pb-32">
+        <Container className="flex min-h-[72svh] flex-col justify-end pb-24 pt-24 sm:min-h-[85vh] sm:pb-44 xl:pb-32">
           <p className="kicker text-band-accent [text-shadow:0_1px_8px_rgb(0_0_0/0.7)]">FRC 9219 · Resende, RJ · desde 2022</p>
           <h1 className="heading mt-2 text-[2.6rem] [text-shadow:0_2px_24px_rgb(0_0_0/0.45)] sm:text-6xl">
             Nine Tails <span className="text-band-accent">#9219</span>
