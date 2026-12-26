@@ -13,6 +13,7 @@ import { completedSeasons, seasons } from "@/content/seasons";
 import { getRobot, robots } from "@/content/robots";
 import { seasonLogos, seasonPhotos } from "@/content/credits";
 import { SeasonLogo } from "@/components/seasons/SeasonLogo";
+import { SeasonField } from "@/components/seasons/SeasonField";
 import { Countdown } from "@/components/seasons/Countdown";
 import { teamPhotos } from "@/content/gallery";
 import { bySeason, reach, record } from "@/lib/matchStats";
@@ -29,6 +30,14 @@ const awardsOf = (s: (typeof seasons)[number]) => s.events.flatMap((e) => e.awar
 const topScore = (slug: string) => Math.max(0, ...bySeason(slug).flatMap((e) => e.matches.map((m) => m[5])));
 // "Playoffs — Round 5" vira "Round 5"; finalista fica como está
 const short = (result: string) => result.replace(/^Playoffs — /, "");
+
+// Fotos das quadras de verdade, para quem abre o site sem 3D
+const fieldPhotos = Object.fromEntries(
+  seasons.flatMap((s) => {
+    const p = seasonPhotos[s.photos.find((k) => k.endsWith("-field")) ?? ""];
+    return p ? [[s.slug, { src: p.src, alt: p.caption }]] : [];
+  }),
+);
 
 export default function SeasonsPage() {
   const events = completedSeasons.flatMap((s) => s.events);
@@ -67,7 +76,10 @@ export default function SeasonsPage() {
         </dl>
       </PageHero>
 
+      <SeasonField photos={fieldPhotos} />
+
       {/* Os capítulos, do mais novo ao primeiro */}
+      <span id="todas-as-temporadas" className="scroll-mt-16" />
       <Container className="py-16">
         <SectionHeading kicker="Capítulo a capítulo" title="Todas as temporadas" />
         <div className="mt-12 space-y-16 lg:space-y-24">
