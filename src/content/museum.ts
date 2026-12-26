@@ -221,6 +221,16 @@ export const rooms: Room[] = [
         },
       },
       {
+        name: "Ala Dia da viagem",
+        pieces: [
+          { src: "/museu/25-sp-saida.webp", r: L, title: "Todo mundo pronto para São Paulo", frame: "tela", when: "Mar 2025", position: "50% 65%" },
+          { src: "/museu/25-sp-parque.webp", r: L, title: "turistas no Villa-Lobos", frame: "polaroid", when: "Mar 2025" },
+          { src: "/museu/25-sp-mesa.webp", r: 16 / 9, title: "Mesa cheia", note: "A equipe inteira tentando caber na selfie.", frame: "fita", when: "Mar 2025" },
+          { src: "/museu/25-sp-hamburguer.webp", r: P, title: "a janta", frame: "polaroid", when: "Mar 2025", position: "50% 80%" },
+          { src: "/museu/25-sp-selfie-braco.webp", r: P, title: "estrelando: o braço", frame: "polaroid", when: "Mar 2025", position: "50% 85%" },
+        ],
+      },
+      {
         name: "Ala São Paulo",
         pieces: [
           { src: "/team/2025-sp-arena.webp", r: 1.5, title: "A arena da Regional de São Paulo", frame: "tela", when: "Mar 2025" },
