@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { GalleryVerticalEnd, LayoutGrid, Table2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const KEY = "nt:hangar-view";
+const EVENT = "hangar:view";
 
 const options = [
   { id: "sheets", label: "Fichas", icon: GalleryVerticalEnd },
@@ -15,26 +16,41 @@ const options = [
 
 type View = (typeof options)[number]["id"];
 
+// Cópia em memória: sem armazenamento, a escolha vale até recarregar a página
+let memory: View = "sheets";
+
+function read(): View {
+  try {
+    const saved = localStorage.getItem(KEY);
+    return options.find((o) => o.id === saved)?.id ?? memory;
+  } catch {
+    return memory;
+  }
+}
+
+function pick(v: View) {
+  memory = v;
+  try {
+    localStorage.setItem(KEY, v);
+  } catch {}
+  window.dispatchEvent(new Event(EVENT));
+}
+
+function subscribe(cb: () => void) {
+  window.addEventListener(EVENT, cb);
+  window.addEventListener("storage", cb);
+  return () => {
+    window.removeEventListener(EVENT, cb);
+    window.removeEventListener("storage", cb);
+  };
+}
+
 /**
  * Troca o jeito de ver o hangar: fichas grandes, galeria de fotos ou tabela para comparar.
  * As três vistas chegam prontas do servidor; aqui só escolhemos qual mostrar e lembramos a escolha.
  */
 export function HangarViews({ title, views }: { title: React.ReactNode; views: Record<View, React.ReactNode> }) {
-  const [view, setView] = useState<View>("sheets");
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(KEY);
-      if (options.some((o) => o.id === saved)) setView(saved as View);
-    } catch {}
-  }, []);
-
-  const pick = (v: View) => {
-    setView(v);
-    try {
-      localStorage.setItem(KEY, v);
-    } catch {}
-  };
+  const view = useSyncExternalStore<View>(subscribe, read, () => "sheets");
 
   return (
     <>
