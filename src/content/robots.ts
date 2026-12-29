@@ -52,7 +52,7 @@ export const robots: Robot[] = [
     thumb: { src: "/team/robo-tank-tails-thumb.webp" },
     clip: { src: "/clips/tank-tails.mp4", caption: "Em campo na Regional do Brasil, no Mané Garrincha, março de 2023." },
     backstage: [
-      { src: "/team/2023-houston-tank-tails-gabriel-rosa.webp", caption: "Gabriel Rosa ajustando o Tank Tails no box, no Mundial de Houston.", position: "50% 40%" },
+      { src: "/team/2023-houston-tank-tails-box.webp", caption: "Gabriel Rosa ajustando o Tank Tails no box, no Mundial de Houston.", position: "50% 40%" },
     ],
   },
   {
@@ -61,7 +61,7 @@ export const robots: Robot[] = [
     year: 2023,
     seasonSlug: "2023-charged-up",
     order: "Robô #2",
-    drivetrain: "Rodas omnidirecionais",
+    drivetrain: "Rodas omni só atrás",
     tagline: "A resposta, construída em menos de um mês.",
     description:
       "Criado para o Off-Season do Rio de Janeiro com base no que a equipe aprendeu com o Tank Tails. Ficou mais rápido e mais estável e ganhou um autônomo capaz de entregar cone ou cubo no nível High. Foi reconhecido com o Engineering Award, que premia o processo de design mais profissional e elegante do evento.",
@@ -96,7 +96,7 @@ export const robots: Robot[] = [
     drivetrain: "Rodas omnidirecionais",
     tagline: "Agilidade para estrear como veterana.",
     description:
-      "Primeiro robô da temporada Crescendo, projetado para a Regional do Brasil em Brasília. Usava rodas omnidirecionais, como o The Answer, para ter agilidade e versatilidade em campo. Os limites de estabilidade e precisão que ele mostrou viraram a base do projeto seguinte.",
+      "Primeiro robô da temporada Crescendo, projetado para a Regional do Brasil em Brasília. Usava rodas omnidirecionais para ter agilidade e versatilidade em campo. Os limites de estabilidade e precisão que ele mostrou viraram a base do projeto seguinte.",
     features: [
       "Rodas omnidirecionais",
       "Lançamento de notes no Speaker e no Amp",
