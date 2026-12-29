@@ -8,6 +8,7 @@ import { PIVOT, track, type TheAnswer } from "./robots";
 /**
  * A jogada do The Answer em 2023: busca o cubo com o jogador humano, volta de ré, entrega por cima e
  * sobe na charge station. Vale para a página de temporadas e para a página do robô; `t` vai de 0 a 1.
+ * Na página do robô ele não sobe: `home`, de 0 a 1, o leva da grade de volta para buscar outro cubo.
  */
 export function answerPlay(a: Arena, answer: TheAnswer) {
   const { spin } = a;
@@ -32,7 +33,7 @@ export function answerPlay(a: Arena, answer: TheAnswer) {
     "centripetal",
   );
 
-  return (t: number, up: number) => {
+  return (t: number, up: number, home = 0) => {
     // O jogador humano corre a porta para o lado; o braço já entra na altura da abertura e sai reto
     // O macarrão só vira para o verde com a garra já encaixada na peça; aí o robô pode sair com ela
     human.signal(ease(span(t, 0.402, 0.43)) - ease(span(t, 0.5, 0.525)));
@@ -49,6 +50,15 @@ export function answerPlay(a: Arena, answer: TheAnswer) {
       ax = track([[0.76, GOAL.stop], [0.785, 2.2], [0.88, 2.2], [0.965, CHARGE.x]], t);
       ay = track([[0.815, CUBE_ROWS[2]], [0.85, CLIMB]], t);
       yaw = track([[0.785, 0], [0.815, -90], [0.85, -90], [0.88, 0]], t);
+    }
+    if (home > 0) {
+      // O mesmo caminho da vinda, agora de frente, até o ponto em que a jogada começa
+      const k = mix(1, 0.035, ease(home));
+      const [at, along] = [back.getPointAt(k), back.getTangentAt(k)];
+      const end = ease(span(home, 0.8, 1));
+      ax = mix(at.x, L - 1.75, end);
+      ay = mix(at.y, LANE, end);
+      yaw = mix((Math.atan2(-along.y, -along.x) * 180) / Math.PI, 0, end);
     }
     a.station(answer, 0, ax, ay, yaw, up);
 
@@ -67,13 +77,14 @@ export function answerPlay(a: Arena, answer: TheAnswer) {
 
     // Braço em ângulo e alcance, medidos no pivô: 90 graus é para cima, mais que isso é para trás
     const pick = Math.atan2(0.49, 0.66);
-    const angle = track([[0, 1.25], [0.3, 1.25], [0.342, pick], [0.468, pick], [0.51, 1.35], [0.575, 1.35], [0.665, rad(159)], [0.735, rad(159)], [0.785, 1.6]], t);
+    const swing = track([[0, 1.25], [0.3, 1.25], [0.342, pick], [0.468, pick], [0.51, 1.35], [0.575, 1.35], [0.665, rad(159)], [0.735, rad(159)], [0.785, 1.6]], t);
+    const angle = mix(swing, 1.25, ease(span(home, 0, 0.3)));
     const reach = track([[0, 0.8], [0.3, 0.8], [0.342, 0.822], [0.468, 0.822], [0.51, 0.8], [0.655, 0.8], [0.695, 1.47], [0.728, 1.47], [0.762, 0.8]], t);
     answer.aim(PIVOT[0] + reach * Math.cos(angle), PIVOT[2] + reach * Math.sin(angle));
 
     const two = cubeAt.length;
     if (up <= 0) return cubes.hide(two);
-    if (t < 0.44) return cubes.set(two, [L - 0.2, LANE, 1.095 - (1 - up) * 2.2]);
+    if (t < 0.44 || home > 0.5) return cubes.set(two, [L - 0.2, LANE, 1.095 - (1 - up) * 2.2]);
     // Preso na garra, o cubo gira junto com o braço
     const [ca, sa] = [Math.cos(angle), Math.sin(angle)];
     const [u, w] = [reach + 0.031, -0.092 * (1 - ease(span(t, 0.475, 0.55)))];
