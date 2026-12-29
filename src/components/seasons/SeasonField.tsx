@@ -14,14 +14,14 @@ const YEARS: { year: number; slug: string; game: string; field: string; play?: s
     slug: "2023-charged-up",
     game: "Charged Up",
     field: "Cones e cubos vão para uma grade de três alturas. No fim, os robôs sobem na charge station e precisam deixá-la nivelada.",
-    play: "O Tank Tails encosta na grade, levanta o braço e solta o cone na haste. Foi com ele que a equipe estreou e chegou ao Mundial de Houston.",
+    play: "O Tank Tails, da nossa estreia, encosta na grade e põe o cone na haste mais alta. O The Answer, feito a partir dos erros dele, pega o cone na prateleira do jogador humano, atravessa a quadra e pontua no mesmo nível.",
   },
   {
     year: 2024,
     slug: "2024-crescendo",
     game: "Crescendo",
     field: "O tema é música. Os anéis laranja, as notes, entram no speaker ou no amp. No fim, os robôs se penduram nas correntes do stage.",
-    play: "O Predator lança a note no speaker e já sai atrás da próxima. Foi o nosso primeiro swerve e chegou à final do Off-Season do Mato Grosso.",
+    play: "O Garuttinho lança a note no speaker e sai atrás da próxima. Com o que ele ensinou veio o Predator, que faz a mesma jogada com swerve e foi à final do Off-Season do Mato Grosso.",
   },
   {
     year: 2025,
@@ -61,6 +61,20 @@ const LABELS = [
   { year: 3, at: "8.27,2.2,0.1", text: "Fuel", dx: 50, dy: 100 },
 ];
 
+/** Os nomes, na ordem dos robôs em field/scene.ts. */
+const ROBOTS = ["Tank Tails", "The Answer", "Garuttinho", "Predator", "Arak", "Pharaoh"];
+
+/** 2023 e 2024 têm dois robôs jogando, então a parte da jogada pede mais rolagem: [início, fim, peso]. */
+const SLOW: [number, number, number][] = [[0.88, 1.66, 2.4], [2.88, 3.66, 1.7]];
+const RUN = LAST + SLOW.reduce((n, [a, b, w]) => n + (b - a) * (w - 1), 0);
+/** Quanto de rolagem leva até o instante `u`, e o contrário. */
+const toScroll = (u: number) => SLOW.reduce((n, [a, b, w]) => n + Math.max(0, Math.min(u, b) - a) * (w - 1), u);
+const toField = (s: number) => {
+  let u = s;
+  for (const [a, b, w] of SLOW) if (u > a) u = u < a + (b - a) * w ? a + (u - a) / w : u - (b - a) * (w - 1);
+  return u;
+};
+
 const QUERY = "(prefers-reduced-motion: reduce)";
 const subscribe = (cb: () => void) => {
   const m = window.matchMedia(QUERY);
@@ -70,7 +84,7 @@ const subscribe = (cb: () => void) => {
 
 /**
  * A quadra da FRC em miniatura, que troca de jogo conforme a página rola: os elementos de um ano
- * afundam no carpete e os do ano seguinte sobem, e em cada um o nosso robô faz a jogada dele.
+ * afundam no carpete e os do ano seguinte sobem, e em cada um os nossos robôs fazem a jogada deles.
  * Com "reduzir movimento", a quadra fica parada e o ano é escolhido nos botões. Sem 3D, fica a foto.
  */
 export function SeasonField({ photos }: { photos: Record<string, { src: string; alt: string }> }) {
@@ -97,7 +111,7 @@ export function SeasonField({ photos }: { photos: Record<string, { src: string; 
       const r = el.getBoundingClientRect();
       const run = r.height - (stage.current?.offsetHeight ?? 0);
       // Antes de prender na tela, a primeira quadra já vai subindo
-      const u = r.top > 0 ? -0.7 * Math.min(1, r.top / window.innerHeight) : Math.min(1, -r.top / Math.max(1, run)) * LAST;
+      const u = r.top > 0 ? -0.7 * Math.min(1, r.top / window.innerHeight) : toField(Math.min(1, -r.top / Math.max(1, run)) * RUN);
       scene.current?.setTarget(u, jump);
       const year = Math.min(YEARS.length - 1, Math.max(0, Math.floor((u + 0.2) / 2)));
       const play = !!YEARS[year].play && u - 2 * year > 0.86;
@@ -149,7 +163,7 @@ export function SeasonField({ photos }: { photos: Record<string, { src: string; 
     const el = section.current!;
     const run = el.offsetHeight - (stage.current?.offsetHeight ?? 0);
     const u = year === YEARS.length - 1 ? LAST : 2 * year + 0.6;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + (run * u) / LAST, behavior: "smooth" });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + (run * toScroll(u)) / RUN, behavior: "smooth" });
   };
 
   const photo = photos[YEARS[at.year].slug];
@@ -159,7 +173,7 @@ export function SeasonField({ photos }: { photos: Record<string, { src: string; 
       ref={section}
       aria-labelledby="quadras"
       className="relative bg-brand text-brand-ink"
-      style={flat ? undefined : { height: `${LAST * 75 + 100}svh` }}
+      style={flat ? undefined : { height: `${RUN * 75 + 100}svh` }}
     >
       <div ref={stage} className={cn("overflow-hidden", flat ? "flex flex-col gap-8 py-16" : "sticky top-0 h-svh")}>
         <div
@@ -196,6 +210,11 @@ export function SeasonField({ photos }: { photos: Record<string, { src: string; 
                   >
                     {l.text}
                   </span>
+                </div>
+              ))}
+              {ROBOTS.map((name, i) => (
+                <div key={name} data-robot={i} className="absolute left-0 top-0 opacity-0 transition-opacity duration-300">
+                  <span className="absolute -translate-x-1/2 -translate-y-full whitespace-nowrap rounded bg-brand-strong px-2 py-1 text-sm font-bold text-white">{name}</span>
                 </div>
               ))}
             </div>

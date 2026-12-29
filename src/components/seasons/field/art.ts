@@ -33,11 +33,15 @@ const text = (s: string, w: number, h: number, size: number, family = '"Arial Bl
     c.fillText(s, w / 2, h / 2 + size * 0.04);
   });
 
+/** O número da equipe no bumper. */
+export const teamNumber = (n: number) => text(String(n), 512, 160, String(n).length > 4 ? 128 : 150);
+
 /** As artes que aparecem nas quadras: logos dos jogos, marcadores e números. */
 export async function loadArt(): Promise<Record<string, THREE.Texture>> {
-  const [charged, crescendo, reef, rebuilt] = await Promise.all(
-    ["charged-up", "crescendo", "reefscape", "rebuilt"].map((n) => load(`/seasons/logos/${n}-mark.png`)),
-  );
+  const [charged, crescendo, reef, rebuilt, emblem] = await Promise.all([
+    ...["charged-up", "crescendo", "reefscape", "rebuilt"].map((n) => load(`/seasons/logos/${n}-mark.png`)),
+    load("/brand/emblem.webp"),
+  ]);
 
   const art: Record<string, THREE.Texture> = {
     // Marcador quadrado no estilo dos AprilTags da quadra
@@ -100,7 +104,41 @@ export async function loadArt(): Promise<Record<string, THREE.Texture>> {
       c.strokeRect(22, 22, 468, 468);
       fit(c, rebuilt, 60, 50, 392, 412);
     }),
-    number: text("9219", 512, 160, 150),
+    number: teamNumber(9219),
+    // Placa do Garuttinho: triângulo preto com os cantos roxos, o nome e o emblema em cima
+    garuttinho: paint(640, 480, (c) => {
+      const tri = (g: number) => {
+        c.beginPath();
+        c.moveTo(320, 108 + g * 1.4);
+        c.lineTo(626 - g * 1.6, 468 - g);
+        c.lineTo(14 + g * 1.6, 468 - g);
+        c.closePath();
+      };
+      c.fillStyle = "#fff";
+      tri(0);
+      c.fill();
+      c.fillStyle = "#0d0b10";
+      tri(8);
+      c.fill();
+      c.save();
+      tri(8);
+      c.clip();
+      c.fillStyle = "#8b3fb5";
+      for (const s of [-1, 1]) {
+        c.beginPath();
+        c.moveTo(320 + s * 320, 480);
+        c.lineTo(320 + s * 150, 480);
+        c.lineTo(320 + s * 260, 350);
+        c.closePath();
+        c.fill();
+      }
+      c.restore();
+      c.fillStyle = "#c48ae0";
+      c.font = '900 50px "Arial Black", Impact, sans-serif';
+      c.textAlign = "center";
+      c.fillText("GARUTTINHO", 320, 420, 400);
+      fit(c, emblem, 235, 0, 170, 160);
+    }),
     pharaoh: paint(512, 256, (c) => {
       c.font = 'italic 900 92px "Arial Black", Impact, sans-serif';
       c.textAlign = "center";
