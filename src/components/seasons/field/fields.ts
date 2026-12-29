@@ -130,6 +130,16 @@ const barrier: Part = {
   },
 };
 
+/** Porta de correr da substation dupla: corre por fora dos montantes, no trilho de cima e no de baixo. */
+const door = (k: Kit, y: number) => {
+  k.box([0.392, y, 1.15], [0.012, 0.58, 0.4], C.dark);
+  k.bar([0.402, y - 0.24, 1.06], [0.402, y - 0.24, 1.24], 0.018, C.alu, "metal");
+};
+/** Esta fica separada porque o jogador humano a abre para o The Answer: é o último item de `parts`. */
+const slidingDoor: Part = { height: 2.2, delay: 0.28, draw: (k) => door(k, 6.0) };
+/** Quanto ela corre para abrir, até a frente do vão do meio. */
+export const DOOR_SLIDE = 0.75;
+
 const substations: Part = {
   height: 2.2,
   delay: 0.28,
@@ -144,7 +154,7 @@ const substations: Part = {
     k.box([x, 6.775, 0.5], [0.012, 2.33, 0.88], C.clear, "glass");
     k.box([x, 6.775, 1.66], [0.012, 2.33, 0.6], C.clear, "glass");
     k.box([0.18, 6.775, 0.965], [0.36, 2.33, 0.02], C.sheet, "metal");
-    for (const y of [6.0, 7.55]) k.box([x + 0.012, y, 1.15], [0.012, 0.58, 0.34], C.dark);
+    door(k, 7.55);
     k.tag([x + 0.03, 6.75, 0.7], 0, 0.24);
     // Simples: na linha da mureta, com a rampa por onde a peça desliza
     for (const px of [0.05, 0.94, 1.83, 2.68]) k.bar([px, 8.01, 0], [px, 8.01, 2.08], 0.045, C.alu, "metal");
@@ -167,7 +177,7 @@ const chargedUp: Field = {
       line(k, [STAGED.x, y - 0.05], [STAGED.x, y + 0.05], C.black);
     }
   },
-  parts: [grid, charge, barrier, substations],
+  parts: [grid, charge, barrier, substations, slidingDoor],
 };
 export const STAGED = { x: 7.068, y: [0.919, 2.138, 3.358, 4.577] };
 

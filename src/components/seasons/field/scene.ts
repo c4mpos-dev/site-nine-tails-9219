@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { clamp01, createArena, ease, LYING, mix, noise, SLOPED, span, toward, Y, type Shot } from "./arena";
-import { BRANCH, FIELDS, HUB, NOTES, POLES, REEF_AT, SPEAKER } from "./fields";
+import { BRANCH, DOOR_SLIDE, FIELDS, HUB, NOTES, POLES, REEF_AT, SPEAKER } from "./fields";
 import { C, Kit, rad, type V3 } from "./kit";
 import { ARAK, arak, garuttinho, GARUTTINHO_EXIT, HOPPER, PHARAOH_EXIT, pharaoh, PREDATOR_EXIT, predator, TANK, tankTails, theAnswer, track, type Robot } from "./robots";
 
@@ -25,7 +25,7 @@ const VIEWS: { wide: { az: number; el: number }; keys: Key[] }[] = [
       { l: 1.0, az: 42, el: 24, at: [1.7, 2.1, 0.65], box: [2.7, 2.6, 1.6] },
       { l: 1.2, az: 38, el: 24, at: [1.7, 2.1, 0.65], box: [2.7, 2.6, 1.6] },
       // O The Answer busca o cone do outro lado, e a câmera volta com ele
-      { l: 1.27, az: -34, el: 26, at: [15.0, 6.3, 0.8], box: [3.0, 2.6, 1.7] },
+      { l: 1.245, az: -34, el: 26, at: [15.0, 6.3, 0.8], box: [3.0, 2.6, 1.7] },
       { l: 1.34, az: -30, el: 26, at: [15.0, 6.3, 0.8], box: [3.0, 2.6, 1.7] },
       { l: 1.5, az: 40, el: 25, at: [1.9, 3.8, 0.7], box: [2.9, 2.6, 1.7] },
       { l: 1.66, az: 34, el: 24, at: [1.7, 3.8, 0.7], box: [2.7, 2.6, 1.7] },
@@ -98,6 +98,8 @@ export async function createField(host: HTMLElement, { labels, still, onLost }: 
   scene.add(vagaGroup);
 
   // ───────────── As jogadas, com t de 0 a 1 ─────────────
+  // A porta do lado vermelho, onde o The Answer busca o cone
+  const door = a.years[0].movers[a.years[0].movers.length - 1].o.children[1];
   const plays: ((t: number, up: number, sunk: number) => void)[] = [
     // 2023: o Tank Tails põe o cone na haste alta; o The Answer traz outro, voando, da prateleira
     (t, up) => {
@@ -123,14 +125,16 @@ export async function createField(host: HTMLElement, { labels, still, onLost }: 
       const RUN = [0.585, 0.795];
       const k = ease(span(t, RUN[0], RUN[1]));
       const back = span(t, 0.93, 1);
-      const px = track([[0, L - 1.75], [0.46, L - 1.75], [0.52, L - 0.84], [RUN[0], L - 0.84]], t);
+      const px = track([[0, L - 1.75], [0.48, L - 1.75], [0.525, L - 0.84], [0.55, L - 0.84], [RUN[0], L - 1.3]], t);
       const ax = mix(px, 1.87, k) + 0.5 * ease(back);
       // Passa entre a barreira e a charge station dos dois lados
       const ay = track([[0, 6.0], [0.18, 6.3], [0.34, 4.75], [0.9, 4.7], [1, goal]], k);
       const yaw = 180 * ease(span(k, 0, 0.3));
       a.station(answer, 0, ax, ay, yaw, up);
       const [HOLD_X, HOLD_Z] = [0.22, 1.42];
-      const pick = ease(span(t, 0.46, 0.52)) * (1 - ease(span(t, 0.55, 0.585)));
+      // O jogador humano corre a porta para o lado; o braço já entra na altura da abertura e sai reto
+      door.position.z = -DOOR_SLIDE * ease(span(t, 0.465, 0.505)) * (1 - ease(span(t, 0.6, 0.64)));
+      const pick = ease(span(t, 0.43, 0.48)) * (1 - ease(span(t, 0.58, 0.625)));
       const put = ease(span(t, 0.755, 0.83)) * (1 - ease(span(t, 0.92, 0.97)));
       const reach: [number, number] = [
         mix(mix(HOLD_X, shelf[0] - (L - 0.84), pick), 1.87 - POLE, put),
