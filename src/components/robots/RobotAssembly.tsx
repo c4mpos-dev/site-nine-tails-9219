@@ -14,7 +14,7 @@ const STEPS: { title: string; text: string; flatText?: string }[] = [
     flatText: "Em janeiro a FIRST revela o jogo, e a equipe tem poucas semanas para chegar a um robô. Estas são as etapas do Tank Tails, o nosso primeiro.",
   },
   { title: "O chassi", text: "Tubos de alumínio formam a base. Tudo o que vem depois é preso aqui." },
-  { title: "A tração", text: "Quatro motores giram as seis rodas. Para fazer curva, um lado anda mais que o outro, como num tanque." },
+  { title: "A tração", text: "Quatro motores ficam no meio, e correias levam a força até as rodas das pontas. Para fazer curva, um lado anda mais que o outro, como num tanque." },
   { title: "Energia, código e ar", text: "A bateria alimenta os motores, o roboRIO roda o nosso programa e o ar comprimido move a garra." },
   { title: "A torre", text: "Colunas em triângulo aguentam o peso do braço. O guincho puxa a corda que o levanta." },
   { title: "O braço e a garra", text: "O braço estica como um telescópio para alcançar longe. Na ponta, a garra segura cones e cubos." },
@@ -27,7 +27,8 @@ const STEPS: { title: string; text: string; flatText?: string }[] = [
 const LAST = 9;
 
 const LABELS = [
-  { part: "drive_motor_Lf", stage: 2, text: "Motor", dx: 70, dy: -90 },
+  { part: "drive_motor_Lb", stage: 2, text: "Motor", dx: -70, dy: -90 },
+  { part: "drive_belt_Lf", stage: 2, text: "Correia", dx: 90, dy: -80 },
   { part: "battery", stage: 3, text: "Bateria", dx: 30, dy: -120 },
   { part: "roborio", stage: 3, text: "roboRIO", dx: 130, dy: 40 },
   { part: "air_tank", stage: 3, text: "Tanque de ar", dx: -120, dy: -40 },

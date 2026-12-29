@@ -17,7 +17,7 @@ const VIEW = 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 /** Em que etapa cada peça entra. A primeira regra que casa vale. */
 const STAGES: [RegExp, number][] = [
   [/^(frame_|bellypan)/, 1],
-  [/^(wheel_[RL](back|mid|front)$|drive_motor)/, 2],
+  [/^(wheel_[RL](back|mid|front)$|drive_(motor|belt|gearbox))/, 2],
   [/^(battery|pdh|roborio|motor_controller|air_tank|compressor|solenoid|air_line_(tank|manifold|loop))/, 3],
   [/^(tower_|winch_(?!rope)|arm_pivot_shaft|status_light|air_line_(tower|arch))/, 4],
   [/^(arm_(stage\d_|pivot_plate|rope|extension|spool)|air_line_claw|claw_(axle|body|cylinder|finger_[RL]$))/, 5],
