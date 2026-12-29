@@ -17,9 +17,9 @@ export const metadata: Metadata = pageMeta({
   path: "/pioneers",
 });
 
-function Shot({ src, caption, position, className, sizes }: Chapter["photos"][number] & { className?: string; sizes: string }) {
+function Shot({ src, caption, position, r, className, sizes }: Chapter["photos"][number] & { className?: string; sizes: string }) {
   return (
-    <figure {...zoom(src, caption)} className={cn("zoomable relative overflow-hidden rounded-lg bg-surface-2", className)}>
+    <figure {...zoom(src, caption)} className={cn("zoomable relative overflow-hidden rounded-lg bg-surface-2", className)} style={r ? { flex: `${r} 1 0%`, aspectRatio: r } : undefined}>
       <Image
         quality={90}
         src={src}
@@ -43,9 +43,10 @@ function Photos({ chapter }: { chapter: Chapter }) {
       return <Shot {...p[0]} className="aspect-[16/9]" sizes="(min-width:1024px) 60vw, 90vw" />;
     case "pair":
       return (
-        <div className="grid grid-cols-2 gap-3">
+        // Cada foto ocupa a largura da proporção dela: mesma altura e nenhuma cortada
+        <div className="flex gap-3">
           {p.map((ph) => (
-            <Shot key={ph.src} {...ph} className="aspect-[4/5]" sizes="(min-width:1024px) 30vw, 45vw" />
+            <Shot key={ph.src} {...ph} sizes="(min-width:1024px) 40vw, 60vw" />
           ))}
         </div>
       );
@@ -81,7 +82,7 @@ export default function PioneersPage() {
         kicker="Charged Up · 2023"
         title="Os pioneiros"
         lead="Antes de qualquer troféu, era um grupo de estudantes que nunca tinha montado um robô de FRC. Este é o diário da primeira temporada, contado com as fotos de quem estava lá."
-        image={{ src: "/team/2023-houston-space-center.webp", alt: "Pioneiros da Nine Tails no Space Center Houston", position: "50% 40%" }}
+        image={{ src: "/team/2023-houston-estrategia.webp", alt: "Integrantes da primeira equipe conversando na beira da quadra, no Mundial de Houston" }}
       />
 
       <Container className="py-16">

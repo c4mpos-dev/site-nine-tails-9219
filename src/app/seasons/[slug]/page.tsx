@@ -163,12 +163,13 @@ export default async function SeasonPage({ params }: PageProps<"/seasons/[slug]"
 
           {team.length > 0 && <h2>Fotos da equipe</h2>}
           {team.length > 0 && (
-            <div className="not-prose !mt-6 grid grid-flow-dense auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[220px]">
+            <div className="not-prose !mt-6 columns-2 gap-3">
               {team.map((t, i) => (
                 <figure
                   key={t.src}
                   {...zoom(t.src, t.caption)}
-                  className={"zoomable relative overflow-hidden rounded-lg bg-surface-2 " + (i === 0 ? "col-span-2 row-span-2" : "")}
+                  className={"zoomable relative mb-3 break-inside-avoid overflow-hidden rounded-lg bg-surface-2 " + (i === 0 ? "[column-span:all]" : "")}
+                  style={{ aspectRatio: t.r }}
                 >
                   <ClipReveal className="absolute inset-0" delay={(i % 3) * 0.08}>
                     <Image
@@ -176,11 +177,11 @@ export default async function SeasonPage({ params }: PageProps<"/seasons/[slug]"
                       src={t.src}
                       alt={t.caption}
                       fill
-                      sizes="(min-width:1024px) 40vw, 90vw"
+                      sizes={i === 0 ? "(min-width:1024px) 680px, 100vw" : "(min-width:1024px) 340px, 50vw"}
                       className="object-cover"
                       style={{ objectPosition: t.position }}
                     />
-                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent p-3 text-xs text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.45)]">
+                    <figcaption className={"absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent p-3 text-xs text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.45)] " + (i === 0 ? "" : "max-sm:sr-only")}>
                       {t.caption}
                     </figcaption>
                   </ClipReveal>

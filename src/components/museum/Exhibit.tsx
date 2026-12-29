@@ -55,7 +55,7 @@ function Photo({ piece, sizes, className }: { piece: Piece; sizes: string; class
       className={cn("zoomable relative w-full overflow-hidden bg-surface-2", className)}
       style={{ aspectRatio: piece.r }}
     >
-      <Image src={piece.src} alt={piece.title} fill sizes={sizes} className="object-cover" style={{ objectPosition: piece.position }} />
+      <Image quality={90} src={piece.src} alt={piece.title} fill sizes={sizes} className="object-cover" style={{ objectPosition: piece.position }} />
     </div>
   );
 }

@@ -17,11 +17,12 @@ const photos: Record<string, GlobeTrip["photo"]> = {
   "2023-brasilia": { src: "/team/2023-brasilia-rookie-all-star.webp", alt: "A equipe na arquibancada em Brasília depois do Rookie All Star" },
   "2023-houston": { src: "/team/2023-houston-equipe-bandeira.webp", alt: "A equipe com a bandeira do Brasil em Houston" },
   "2023-rio": { src: "/team/2023-rio-engineering-award.webp", alt: "O troféu do Engineering Award com a quadra do Rio ao fundo", position: "50% 35%" },
-  "2024-brasilia": { src: "/team/2024-brasilia-estacao-pilotos.webp", alt: "A quadra da Regional do Brasil, com o número 9219 no painel" },
+  "2024-brasilia": { src: "/team/2024-brasilia-box-equipe.webp", alt: "Integrantes no box da Regional de Brasília, na frente do mural da raposa" },
   "2024-cuiaba": { src: "/team/2024-cuiaba-alianca-finalista.webp", alt: "A aliança finalista reunida em Cuiabá", position: "50% 70%" },
   "2025-brasilia": { src: "/museu/25-bsb-arquibancada.webp", alt: "A equipe na arquibancada da regional de Brasília", position: "50% 72%" },
-  "2025-sao-paulo": { src: "/team/2025-sp-equipe-banner.webp", alt: "A equipe com a faixa da Nine Tails em São Paulo" },
-  "2026-sao-paulo": { src: "/team/2026-festival-sesi-equipe.webp", alt: "A equipe no Festival SESI de Educação, em São Paulo" },
+  "2025-sao-paulo": { src: "/team/2025-sp-equipe-painel.webp", alt: "A equipe com a faixa da Nine Tails em São Paulo", position: "50% 100%" },
+  "2026-sao-paulo": { src: "/team/2026-festival-sesi-painel.webp", alt: "A equipe no Festival SESI de Educação, em São Paulo", position: "50% 60%" },
+  "2026-osasco": { src: "/team/2026-osasco-equipe-robo.webp", alt: "A equipe com o Pharaoh no box da Regional de Osasco", position: "50% 75%" },
 };
 /** Até essa distância em linha reta, a ida é desenhada pela estrada. */
 const ROAD_KM = 400;

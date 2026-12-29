@@ -61,7 +61,7 @@ export default function TeamPage() {
         kicker="Equipe"
         title="Quem faz a raposa"
         lead="Estudantes de escola técnica, mentores e ex-integrantes que constroem robôs e levam a robótica para mais gente."
-        image={{ src: "/team/2025-sp-box-equipe.webp", alt: "A equipe Nine Tails reunida no box da Regional de São Paulo 2025, com a faixa da equipe e o robô", position: "50% 40%" }}
+        image={{ src: "/team/2026-osasco-equipe-robo.webp", alt: "A equipe Nine Tails reunida em volta do Pharaoh, no box da Regional de Osasco de 2026", position: "50% 80%" }}
       />
 
       {/* 1. A história, curta, com os números ao lado */}
@@ -121,8 +121,8 @@ export default function TeamPage() {
                 src={a.photo}
                 position={a.position}
                 alt={`Área de ${a.name} em ação`}
-                aspect="aspect-[4/5]"
-                sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 100vw"
+                aspect="aspect-square"
+                sizes="(min-width:1024px) 34vw, (min-width:640px) 70vw, 150vw"
               />
               <h3 id={`area-${a.slug}`} className="heading mt-5 text-2xl">
                 {a.name}
@@ -150,7 +150,7 @@ export default function TeamPage() {
         <ol className="mt-10 grid gap-6 sm:grid-cols-3">
           {workshop.map((w, i) => (
             <li key={w.src}>
-              <Loop src={w.src} label={w.label} aspect="aspect-[4/5]" />
+              <Loop src={w.src} label={w.label} aspect="aspect-[4/3]" />
               <p className="mt-4 flex items-baseline gap-3">
                 <span className="heading text-2xl text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span className="heading text-2xl">{w.title}</span>

@@ -37,15 +37,15 @@ export const areas: Area[] = [
     description: "Cuida do controle, do autônomo e da automação, unindo mecânica e elétrica em movimentos precisos.",
     tasks: ["Código do robô e controles da drive team", "Rotinas do autônomo", "Leitura de sensores e câmeras", "Testes e ajustes em quadra"],
     photo: "/team/2023-the-answer-eletrica.webp",
-    position: "55% 50%",
+    position: "55% 62%",
   },
   {
     slug: "marketing",
     name: "Social & Marketing",
     description: "É a voz da equipe: ações sociais, documentação, patrocínios, mídia e a cultura STEAM na comunidade.",
     tasks: ["Documentação e inscrição nos prêmios", "Redes sociais, fotos e vídeos", "Busca de patrocínios", "Ações sociais e eventos STEAM"],
-    photo: "/team/2024-cuiaba-estande-visitas.webp",
-    position: "45% 50%",
+    photo: "/team/2024-brasilia-explicando.webp",
+    position: "32% 50%",
   },
 ];
 

@@ -74,7 +74,7 @@ export default function RecordsPage() {
         kicker="Em quadra"
         title="Recordes da raposa"
         lead={`${total.total} partidas oficiais desde 2023. Os maiores placares, as sequências e o melhor de cada temporada da Nine Tails.`}
-        image={{ src: "/team/2023-the-answer-partida.webp", alt: "O The Answer, robô 9219, em partida no Off-Season do Rio de Janeiro 2023", position: "50% 78%" }}
+        image={{ src: "/team/2024-cuiaba-predator-speaker.webp", alt: "O Predator, robô 9219, na frente do speaker no Off-Season do Mato Grosso de 2024", position: "45% 50%" }}
       >
         <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-4">
           {[

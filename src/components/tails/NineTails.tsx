@@ -94,7 +94,7 @@ export function NineTails({ tails }: { tails: TailInfo[] }) {
             <p className="mt-2 text-lg text-white/90">{t.text}</p>
             {t.photo && (
               <div className="relative mt-4 aspect-[2/1] overflow-hidden rounded-lg">
-                <Image key={t.photo.src} src={t.photo.src} alt={t.photo.alt} fill sizes="(min-width:1024px) 22rem, 92vw" className="object-cover" style={{ objectPosition: t.photo.position }} />
+                <Image quality={90} key={t.photo.src} src={t.photo.src} alt={t.photo.alt} fill sizes="(min-width:1024px) 22rem, 92vw" className="object-cover" style={{ objectPosition: t.photo.position }} />
               </div>
             )}
             {t.robots.length > 0 && (

@@ -59,7 +59,7 @@ export function SeasonExplorer({ seasons, initial }: { seasons: ExplorerSeason[]
           className="mt-8 grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-start"
         >
           <figure>
-            <div className={cn("relative aspect-[16/10] overflow-hidden rounded-lg bg-surface-2", s.cover && "zoomable")} {...(s.cover ? zoom(s.cover.src, s.cover.caption) : {})}>
+            <div className={cn("relative aspect-[3/2] overflow-hidden rounded-lg bg-surface-2", s.cover && "zoomable")} {...(s.cover ? zoom(s.cover.src, s.cover.caption) : {})}>
               {s.cover ? (
                 <Image quality={90} src={s.cover.src} alt={s.cover.caption} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" style={{ objectPosition: s.cover.position }} />
               ) : (

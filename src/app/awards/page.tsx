@@ -29,7 +29,7 @@ export default function AwardsPage() {
         kicker="Conquistas"
         title="Prêmios e reconhecimentos"
         lead="Na FIRST, os prêmios mais importantes reconhecem engenharia, impacto e inspiração, não só pontuação."
-        image={{ src: "/team/2023-houston-abraco.webp", alt: "Integrantes da Nine Tails comemorando em Houston" }}
+        image={{ src: "/team/2024-cuiaba-trofeu-maos.webp", alt: "Várias mãos erguendo o troféu da aliança finalista do Off-Season do Mato Grosso", position: "45% 50%" }}
       />
 
       {/* A vitrine: as medalhas girando */}

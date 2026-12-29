@@ -101,7 +101,7 @@ export function TripGlobe({ trips, home, totalKm }: { trips: GlobeTrip[]; home: 
             <li key={t.key}>
               {t.photo && (
                 <div className="relative mb-3 aspect-[3/2] overflow-hidden rounded-lg">
-                  <Image src={t.photo.src} alt={t.photo.alt} fill sizes="(min-width:1024px) 22rem, 90vw" className="object-cover" style={{ objectPosition: t.photo.position }} />
+                  <Image quality={90} src={t.photo.src} alt={t.photo.alt} fill sizes="(min-width:1024px) 22rem, 90vw" className="object-cover" style={{ objectPosition: t.photo.position }} />
                 </div>
               )}
               <p className="text-muted">{t.date}</p>
@@ -150,7 +150,7 @@ export function TripGlobe({ trips, home, totalKm }: { trips: GlobeTrip[]; home: 
                   <div className={cn("transition duration-500", at.there ? "opacity-100" : "translate-y-3 opacity-0")}>
                     {t.photo && (
                       <div className="relative mt-4 hidden aspect-[3/2] overflow-hidden rounded-lg sm:block sm:max-w-sm lg:max-w-none">
-                        <Image src={t.photo.src} alt={t.photo.alt} fill sizes="22rem" className="object-cover" style={{ objectPosition: t.photo.position }} />
+                        <Image quality={90} src={t.photo.src} alt={t.photo.alt} fill sizes="22rem" className="object-cover" style={{ objectPosition: t.photo.position }} />
                       </div>
                     )}
                     <p className="mt-3 font-bold">{t.result}</p>

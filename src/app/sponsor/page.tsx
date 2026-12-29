@@ -29,7 +29,7 @@ export default function SponsorPage() {
         kicker="Apoie a equipe"
         title="Patrocine a Nine Tails"
         lead="Um robô de FRC custa caro, e as viagens para as regionais custam ainda mais. Cada parceiro mantém vivo um time que forma pessoas e transforma a comunidade."
-        image={{ src: "/seasons/2023-charged-up-field.webp", alt: "Campo de FRC durante uma regional", credit: "Lily Chen / NAVWAR, domínio público" }}
+        image={{ src: "/team/2025-sp-equipe-painel.webp", alt: "A equipe com a faixa dos patrocinadores na Regional de São Paulo de 2025", position: "50% 100%" }}
       >
         <div className="mt-8">
           <Button href={mail}>Falar sobre patrocínio</Button>

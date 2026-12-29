@@ -29,9 +29,9 @@ export function BeforeAfter({
   return (
     <figure>
       <div className="relative aspect-[4/3] select-none overflow-hidden rounded-lg bg-surface-2">
-        <Image quality={90} src={after} alt={afterLabel} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" style={{ objectPosition: afterPosition }} />
+        <Image quality={90} src={after} alt={afterLabel} fill sizes="(min-width:1024px) 80vw, 134vw" className="object-cover" style={{ objectPosition: afterPosition }} />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-          <Image quality={90} src={before} alt={beforeLabel} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" style={{ objectPosition: beforePosition }} />
+          <Image quality={90} src={before} alt={beforeLabel} fill sizes="(min-width:1024px) 80vw, 134vw" className="object-cover" style={{ objectPosition: beforePosition }} />
         </div>
 
 

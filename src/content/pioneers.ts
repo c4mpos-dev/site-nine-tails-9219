@@ -6,7 +6,7 @@ export type Chapter = {
   when: string;
   title: string;
   text: string;
-  photos: Array<{ src: string; caption: string; position?: string }>;
+  photos: Array<{ src: string; caption: string; position?: string; /** largura ÷ altura, nas duplas */ r?: number }>;
   layout?: "wide" | "pair" | "trio" | "tall";
 };
 
@@ -16,8 +16,8 @@ export const chapters: Chapter[] = [
     title: "80 inscritos, 15 vagas",
     text: "Tudo começou com um processo seletivo na Firjan SENAI Resende. Primeiro uma avaliação geral, depois provas por área: mecânica, elétrica, programação e social/marketing. Quem passou virou a primeira formação de uma equipe que ainda nem tinha nome.",
     photos: [
-      { src: "/team/2023-seletiva-prova.webp", caption: "Prova do processo seletivo." },
-      { src: "/team/2023-seletiva-prova-3.webp", caption: "Cada área com a sua prova." },
+      { src: "/team/2023-seletiva-prova.webp", caption: "Prova do processo seletivo.", r: 1.779 },
+      { src: "/team/2023-seletiva-prova-3.webp", caption: "Cada área com a sua prova.", r: 1.336 },
     ],
     layout: "pair",
   },
@@ -33,8 +33,8 @@ export const chapters: Chapter[] = [
     title: "Do zero ao Tank Tails",
     text: "Kickoff em janeiro, poucas semanas de oficina e um robô inteiro para construir sem nunca ter feito um. Assim nasceu o Tank Tails, que pontuava cones e cubos e se equilibrava na Charge Station.",
     photos: [
-      { src: "/team/2023-oficina-treino.webp", caption: "Na oficina, durante o treino.", position: "50% 30%" },
-      { src: "/museu/23-inicio-lanche.webp", caption: "Pausa para o lanche na oficina." },
+      { src: "/team/2023-oficina-treino.webp", caption: "Na oficina, durante o treino.", r: 1.333 },
+      { src: "/museu/23-inicio-lanche.webp", caption: "Pausa para o lanche na oficina.", r: 1.333 },
     ],
     layout: "pair",
   },
@@ -43,8 +43,8 @@ export const chapters: Chapter[] = [
     title: "Brasília: a primeira regional",
     text: "Com três meses de equipe, a raposa entrou em quadra na Regional do Brasil. Terminou em 9º lugar, foi a 1ª escolha da Aliança 5 e, entre 27 rookies, ganhou o Rookie All Star e a vaga para o Mundial.",
     photos: [
-      { src: "/team/2023-brasilia-rookie-all-star.webp", caption: "A equipe na arquibancada em Brasília." },
-      { src: "/team/2023-brasilia-finais.webp", caption: "Ajustes no robô durante as finais.", position: "50% 55%" },
+      { src: "/team/2023-brasilia-rookie-all-star.webp", caption: "A equipe na arquibancada em Brasília.", r: 1.501 },
+      { src: "/team/2023-brasilia-finais.webp", caption: "Ajustes no robô durante as finais.", r: 0.563 },
     ],
     layout: "pair",
   },

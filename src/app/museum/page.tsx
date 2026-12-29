@@ -87,7 +87,7 @@ function Centerpiece({ room }: { room: Room }) {
           {bots.map((r) => (
             <div key={r.slug}>
               <div {...zoom(r.photo!, `${r.name} (${r.year})`)} className="zoomable relative aspect-[4/3] overflow-hidden rounded-sm bg-surface-2 shadow-lg">
-                <Image src={r.photo!} alt={`Robô ${r.name}`} fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover" />
+                <Image quality={90} src={r.photo!} alt={`Robô ${r.name}`} fill sizes={bots.length > 1 ? "(min-width:1024px) 40vw, 120vw" : "(min-width:1024px) 75vw, 120vw"} className="object-cover" />
               </div>
               {/* Pedestal */}
               <div className="mx-6 h-3 bg-gradient-to-b from-surface-2 to-line" />

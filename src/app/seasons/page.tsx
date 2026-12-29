@@ -86,16 +86,16 @@ export default function SeasonsPage() {
             return (
               <Reveal key={s.slug}>
                 <article className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-                  {/* Foto com o ano gigante e a logo do jogo; no desktop ela estica até a altura do texto ao lado */}
-                  <ClipReveal className="lg:h-full">
-                    <Link href={`/seasons/${s.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-lg bg-surface-2 ring-1 ring-line lg:aspect-auto lg:h-full lg:min-h-80">
+                  {/* Foto com o ano gigante e a logo do jogo */}
+                  <ClipReveal className="lg:self-start">
+                    <Link href={`/seasons/${s.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-lg bg-surface-2 ring-1 ring-line">
                       {cover ? (
                         <Image
                           quality={90}
                           src={cover.src}
                           alt={cover.caption}
                           fill
-                          sizes="(min-width:1024px) 40vw, 95vw"
+                          sizes="(min-width:1024px) 45vw, 107vw"
                           className="object-cover transition-transform duration-700 group-hover:scale-105"
                           style={{ objectPosition: cover.position }}
                         />

@@ -137,7 +137,7 @@ export function AwardRing({ awards, className }: { awards: Award[]; className?: 
               src={aw.photo!}
               alt=""
               fill
-              sizes="(min-width:640px) 224px, 160px"
+              sizes="(min-width:640px) 350px, 250px"
               quality={90}
               draggable={false}
               className="pointer-events-none object-cover"

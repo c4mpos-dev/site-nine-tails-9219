@@ -15,7 +15,7 @@ import { RobotAssembly } from "@/components/robots/RobotAssembly";
 import { seasons } from "@/content/seasons";
 import { getRobot, robots } from "@/content/robots";
 import { seasonLogos, seasonPhotos } from "@/content/credits";
-import { heroTeamPhotos, teamPhotos } from "@/content/gallery";
+import { backstage, heroTeamPhotos, teamPhotos } from "@/content/gallery";
 import { HeroTeam } from "@/components/home/HeroTeam";
 import { projects } from "@/content/impact";
 import { SponsorWall } from "@/components/ui/SponsorWall";
@@ -27,17 +27,6 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({ description: site.summary, path: "/" });
 
-
-const mosaic = [
-  { src: "/team/2023-the-answer-ajustes.webp", caption: "Mão na massa: ajustes na transmissão do The Answer, na oficina.", position: "50% 40%" },
-  teamPhotos["2024-crescendo"][1],
-  teamPhotos["2025-reefscape"][5],
-  teamPhotos["2024-crescendo"][0],
-  teamPhotos["2023-charged-up"][4],
-  teamPhotos["2025-reefscape"][1],
-  teamPhotos["2026-rebuilt"][1],
-  teamPhotos["2024-crescendo"][3],
-];
 
 /** Lembranças para o "Neste dia": cada competição com a data de início e uma foto (do museu, senão o robô). */
 const memories: Memory[] = competitions.map((c) => {
@@ -77,19 +66,20 @@ export default function Home() {
     <>
       {/* Topo: a equipe inteira, uma foto por temporada */}
       <HeroTeam photos={heroTeamPhotos}>
-        <Container className="flex min-h-[72svh] flex-col justify-end pb-24 pt-24 sm:min-h-[85vh] sm:pb-44 xl:pb-32">
-          <p className="kicker text-band-accent [text-shadow:0_1px_8px_rgb(0_0_0/0.7)]">FRC 9219 · Resende, RJ · desde 2022</p>
-          <h1 className="heading mt-2 text-[2.6rem] [text-shadow:0_2px_24px_rgb(0_0_0/0.45)] sm:text-6xl">
-            Nine Tails <span className="text-band-accent">#9219</span>
-          </h1>
-          <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
-            <Button href="/team">Conheça a equipe</Button>
-            <Button href="/seasons" variant="outline" className="text-white">
-              <span className="sm:hidden">Temporadas</span>
-              <span className="hidden sm:inline">Nossas temporadas</span>
-            </Button>
-          </div>
-        </Container>
+        <p className="kicker !text-band-accent">FRC 9219 · Resende, RJ · desde 2022</p>
+        <h1 className="heading mt-2 text-[2.6rem] sm:text-6xl">
+          Nine Tails <span className="text-band-accent">#9219</span>
+        </h1>
+        <div className="mt-4 flex flex-wrap gap-2 sm:gap-3">
+          <Button href="/team">
+            <span className="sm:hidden">A equipe</span>
+            <span className="hidden sm:inline">Conheça a equipe</span>
+          </Button>
+          <Button href="/seasons" variant="outline" className="text-white">
+            <span className="sm:hidden">Temporadas</span>
+            <span className="hidden sm:inline">Nossas temporadas</span>
+          </Button>
+        </div>
       </HeroTeam>
 
       {/* Quem somos */}
@@ -121,6 +111,7 @@ export default function Home() {
               alt="Integrantes da Nine Tails se abraçando no Mundial de Houston"
               caption="Mundial de Houston, 2023."
               aspect="aspect-[3/2]"
+              sizes="(min-width:1024px) 552px, 100vw"
             />
           </Reveal>
         </Container>
@@ -165,25 +156,16 @@ export default function Home() {
               Mais no Instagram →
             </a>
           </div>
-          <div className="mt-10 grid grid-flow-dense auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] md:grid-cols-4">
-            {mosaic.map((m, i) => (
+          {/* Em colunas, cada foto na proporção dela: ninguém fica cortado */}
+          <div className="mt-10 columns-2 gap-3 md:columns-3">
+            {backstage.map((m) => (
               <figure
                 key={m.src}
                 {...zoom(m.src, m.caption)}
-                className={
-                  "zoomable group relative overflow-hidden rounded-lg bg-surface-2 " +
-                  (i === 0 ? "col-span-2 row-span-2" : i === 3 ? "row-span-2" : "")
-                }
+                className="zoomable group relative mb-3 break-inside-avoid overflow-hidden rounded-lg bg-surface-2"
+                style={{ aspectRatio: m.r }}
               >
-                <Image
-                  quality={90}
-                  src={m.src}
-                  alt={m.caption}
-                  fill
-                  sizes={i === 0 ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 25vw, 50vw"}
-                  className="object-cover"
-                  style={{ objectPosition: m.position }}
-                />
+                <Image quality={90} src={m.src} alt={m.caption} fill sizes="(min-width:1152px) 360px, (min-width:768px) 33vw, 50vw" className="object-cover" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent p-3 text-xs text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.45)] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                   {m.caption}
                 </figcaption>

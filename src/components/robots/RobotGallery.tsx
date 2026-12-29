@@ -19,14 +19,14 @@ export function RobotGallery({ robots }: { robots: Robot[] }) {
           <li key={r.slug}>
             <Link href={`/robots/${r.slug}`} className="group block">
               <Tilt max={8} glare className="rounded-lg">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-surface-2 ring-1 ring-line transition-shadow duration-300 group-hover:shadow-xl group-hover:ring-2 group-hover:ring-accent">
+                <div className="relative aspect-[4/3] sm:aspect-[4/5] overflow-hidden rounded-lg bg-surface-2 ring-1 ring-line transition-shadow duration-300 group-hover:shadow-xl group-hover:ring-2 group-hover:ring-accent">
                   {r.photo ? (
                     <Image
                       quality={90}
                       src={r.photo}
                       alt={`Robô ${r.name}`}
                       fill
-                      sizes="(min-width:1024px) 31vw, (min-width:640px) 48vw, 95vw"
+                      sizes="(min-width:1024px) 52vw, (min-width:640px) 80vw, 95vw"
                       className="object-cover transition-[scale] duration-700 [translate:calc(var(--mx,0)*-12px)_calc(var(--my,0)*-12px)] group-hover:scale-[1.08]"
                       style={r.photoPosition ? { objectPosition: r.photoPosition } : undefined}
                     />

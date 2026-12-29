@@ -23,7 +23,7 @@ export default function ArchivePage() {
         kicker="Mais"
         title="Mais da Nine Tails"
         lead="Números, viagens, histórias de bastidor e material da marca: tudo o que a gente juntou ao longo das temporadas."
-        image={{ src: "/team/2023-the-answer-partida.webp", alt: "The Answer em partida no Off-Season de 2023" }}
+        image={{ src: "/team/2024-brasilia-box-conversa.webp", alt: "A equipe no box da Regional de Brasília de 2024, com o mural de recados ao fundo" }}
       />
       <Container className="py-14">
         <div className="grid gap-6 md:grid-cols-2">
