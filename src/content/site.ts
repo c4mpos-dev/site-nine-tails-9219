@@ -46,9 +46,12 @@ export const nav = [
 
 /** Páginas extras, abertas no menu "Mais" (e listadas em /arquivo). */
 export const navMore = [
+  { href: "/tails", label: "As nove caudas", note: "A raposa em 3D, uma cauda por temporada" },
   { href: "/museum", label: "Museu da Raposa", note: "O acervo da equipe, sala por sala" },
   { href: "/alumni", label: "Alumni", note: "Quem passou pela raposa e onde está hoje" },
   { href: "/records", label: "Recordes", note: "As 122 partidas em números" },
+  { href: "/replay", label: "Reviva a partida", note: "Qualquer partida nossa na quadra em 3D" },
+  { href: "/alliances", label: "Rede de alianças", note: "Todas as equipes que jogaram com a gente" },
   { href: "/pioneers", label: "Os pioneiros", note: "O diário da primeira temporada" },
   { href: "/travel", label: "Viagens", note: "Competições oficiais e off-seasons no globo" },
   { href: "/glossary", label: "Glossário", note: "O vocabulário da FRC explicado" },

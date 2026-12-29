@@ -9,7 +9,7 @@ import { records } from "@/lib/matchStats";
 
 export const metadata: Metadata = pageMeta({
   title: "Mais",
-  description: "Recordes, viagens, o diário dos pioneiros e glossário da Nine Tails #9219.",
+  description: "A raposa em 3D, partidas para reviver, recordes, viagens, o diário dos pioneiros e glossário da Nine Tails #9219.",
   path: "/archive",
 });
 
@@ -85,6 +85,32 @@ export default function ArchivePage() {
                 As competições oficiais e os off-seasons num globo em 3D, de Brasília a Houston: {km.toLocaleString("pt-BR")} km na conta.
               </p>
             </div>
+          </Link>
+
+          <Link href="/tails" className="card group grid items-center overflow-hidden rounded-lg bg-brand text-white md:col-span-2 md:grid-cols-[1fr_1.2fr]">
+            <div className="p-6 sm:p-8">
+              <h2 className="heading text-4xl group-hover:text-band-accent">
+                As nove caudas <span aria-hidden className="card-arrow !text-band-accent">→</span>
+              </h2>
+              <p className="mt-2 max-w-md text-white/90">A raposa do emblema em 3D. Cada cauda é uma temporada: quatro prontas, uma em montagem e quatro por vir.</p>
+            </div>
+            <div className="relative hidden h-56 md:block">
+              <Image src="/brand/emblem.webp" alt="" fill sizes="320px" className="object-contain py-5" />
+            </div>
+          </Link>
+
+          <Link href="/replay" className="card group rounded-lg border border-line p-6">
+            <h2 className="heading text-3xl group-hover:text-accent">
+              Reviva a partida <span aria-hidden className="card-arrow">→</span>
+            </h2>
+            <p className="mt-2 text-muted">Escolha uma das {rec.total.total} partidas e veja a quadra daquele ano se montar em 3D, com as alianças e o placar.</p>
+          </Link>
+
+          <Link href="/alliances" className="card group rounded-lg border border-line p-6">
+            <h2 className="heading text-3xl group-hover:text-accent">
+              Rede de alianças <span aria-hidden className="card-arrow">→</span>
+            </h2>
+            <p className="mt-2 text-muted">Todas as equipes que já jogaram com a gente ou contra, em volta da raposa. Procure a sua.</p>
           </Link>
 
           <Link href="/records" className="card group rounded-lg border border-line p-6">
