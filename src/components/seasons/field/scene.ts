@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import { clamp01, createArena, ease, LYING, mix, noise, SLOPED, span, toward, Y, type Shot } from "./arena";
-import { BRANCH, DOOR_SLIDE, FIELDS, HUB, NOTES, POLES, REEF_AT, SPEAKER } from "./fields";
+import { BRANCH, CHARGE, CUBE_ROWS, DOOR_SLIDE, FIELDS, HUB, NOTES, POLES, REEF_AT, SPEAKER } from "./fields";
 import { C, Kit, rad, type V3 } from "./kit";
-import { ARAK, arak, garuttinho, GARUTTINHO_EXIT, HOPPER, PHARAOH_EXIT, pharaoh, PREDATOR_EXIT, predator, TANK, tankTails, theAnswer, track, type Robot } from "./robots";
+import { ARAK, arak, garuttinho, GARUTTINHO_EXIT, HOPPER, PHARAOH_EXIT, pharaoh, PIVOT, PREDATOR_EXIT, predator, TANK, tankTails, theAnswer, track, type Robot } from "./robots";
 
 /**
  * A quadra que muda de ano com a rolagem. Um número só, `u`, manda em tudo: cada temporada ocupa
@@ -22,13 +22,16 @@ const VIEWS: { wide: { az: number; el: number }; keys: Key[] }[] = [
   {
     wide: { az: 24, el: 36 },
     keys: [
-      { l: 1.0, az: 42, el: 24, at: [1.7, 2.1, 0.65], box: [2.7, 2.6, 1.6] },
-      { l: 1.2, az: 38, el: 24, at: [1.7, 2.1, 0.65], box: [2.7, 2.6, 1.6] },
-      // O The Answer busca o cone do outro lado, e a câmera volta com ele
-      { l: 1.245, az: -34, el: 26, at: [15.0, 6.3, 0.8], box: [3.0, 2.6, 1.7] },
-      { l: 1.34, az: -30, el: 26, at: [15.0, 6.3, 0.8], box: [3.0, 2.6, 1.7] },
-      { l: 1.5, az: 40, el: 25, at: [1.9, 3.8, 0.7], box: [2.9, 2.6, 1.7] },
-      { l: 1.66, az: 34, el: 24, at: [1.7, 3.8, 0.7], box: [2.7, 2.6, 1.7] },
+      { l: 0.98, az: 42, el: 24, at: [1.7, 2.1, 0.65], box: [2.7, 2.6, 1.6] },
+      { l: 1.13, az: 38, el: 24, at: [1.7, 2.1, 0.65], box: [2.7, 2.6, 1.6] },
+      // O The Answer busca o cubo do outro lado, e a câmera volta com ele
+      { l: 1.17, az: -34, el: 26, at: [15.0, 6.3, 0.8], box: [3.0, 2.6, 1.7] },
+      { l: 1.25, az: -30, el: 26, at: [15.0, 6.3, 0.8], box: [3.0, 2.6, 1.7] },
+      { l: 1.38, az: 40, el: 25, at: [1.9, 4.0, 0.8], box: [2.9, 2.6, 1.9] },
+      { l: 1.48, az: 36, el: 25, at: [1.9, 3.9, 0.8], box: [2.9, 2.6, 1.9] },
+      // E termina em cima da charge station
+      { l: 1.57, az: 28, el: 23, at: [2.9, 3.0, 0.7], box: [3.6, 2.6, 1.9] },
+      { l: 1.66, az: 24, el: 22, at: [2.9, 3.0, 0.7], box: [3.6, 2.6, 1.9] },
     ],
   },
   {
@@ -66,7 +69,7 @@ type Options = {
 export async function createField(host: HTMLElement, { labels, still, onLost }: Options): Promise<FieldScene> {
   const a = await createArena(host, onLost);
   const { mats, scene, art, spin, fine } = a;
-  const { cones, notes, corals, algae, fuel, coneAt, noteAt, markAt, algaeAt, fuelAt } = a.items;
+  const { cones, cubes, notes, corals, algae, fuel, coneAt, cubeAt, noteAt, markAt, algaeAt, fuelAt } = a.items;
   const SHOTS = 44;
 
   // ───────────── Robôs, em ordem ─────────────
@@ -100,59 +103,86 @@ export async function createField(host: HTMLElement, { labels, still, onLost }: 
   // ───────────── As jogadas, com t de 0 a 1 ─────────────
   // A porta do lado vermelho, onde o The Answer busca o cone
   const door = a.years[0].movers[a.years[0].movers.length - 1].o.children[1];
+  const platform = a.years[0].movers[1].o.children[0];
+  const roll = new THREE.Quaternion();
+  const SIDE = new THREE.Vector3(0, 0, 1);
+  /** O The Answer: faixa em que busca o cubo, onde sobe na charge station e a prateleira alta. */
+  const LANE = 6.06;
+  const CLIMB = 3.15;
+  const GOAL = { stop: 1.87, x: 0.365, z: 0.95 };
+  // A volta, de ré: contorna a ponta da mureta e passa ao lado das peças do meio, sem encostar em nada
+  const back = new THREE.CatmullRomCurve3(
+    ([[FIELDS[0].L - 1.3, LANE], [12.55, LANE], [10.4, 5.86], [8.2, 5.62], [6.7, 5.16], [5.3, 4.6], [4.0, 4.5], [2.9, 4.45], [GOAL.stop, CUBE_ROWS[2]]] as const).map(([x, y]) => new THREE.Vector3(x, y, 0)),
+    false,
+    "centripetal",
+  );
   const plays: ((t: number, up: number, sunk: number) => void)[] = [
-    // 2023: o Tank Tails põe o cone na haste alta; o The Answer traz outro, voando, da prateleira
+    // 2023: o Tank Tails põe o cone na haste alta; o The Answer traz um cubo, entrega e sobe na charge station
     (t, up) => {
       const POLE = 0.37;
       const REST = 0.995;
-      const first = clamp01(t / 0.42);
-      const y = POLES[1];
+      const first = clamp01(t / 0.34);
       const near = POLE + TANK.coneAhead;
       const x = track([[0, 2.42], [0.32, 2.42], [0.52, near], [0.72, near], [0.9, 2.42]], first);
-      a.station(tank, 0, x, y, 180, up);
+      a.station(tank, 0, x, POLES[1], 180, up);
       tank.pose(first);
       const one = coneAt.length;
       if (first < TANK.drop) cones.hide(one);
       else {
         const fall = span(first, TANK.drop, TANK.drop + 0.07);
-        cones.set(one, [POLE, y, mix(TANK.coneBase, REST, fall * fall) - (1 - up) * 1.4]);
+        cones.set(one, [POLE, POLES[1], mix(TANK.coneBase, REST, fall * fall) - (1 - up) * 1.4]);
       }
 
-      // Do lado vermelho da quadra, na prateleira onde o jogador humano deixa a peça
-      const L = FIELDS[0].L;
-      const shelf: V3 = [L - 0.24, 6.0, 0.985];
-      const goal = POLES[4];
-      const RUN = [0.585, 0.795];
-      const k = ease(span(t, RUN[0], RUN[1]));
-      const back = span(t, 0.93, 1);
-      const px = track([[0, L - 1.75], [0.48, L - 1.75], [0.525, L - 0.84], [0.55, L - 0.84], [RUN[0], L - 1.3]], t);
-      const ax = mix(px, 1.87, k) + 0.5 * ease(back);
-      // Passa entre a barreira e a charge station dos dois lados
-      const ay = track([[0, 6.0], [0.18, 6.3], [0.34, 4.75], [0.9, 4.7], [1, goal]], k);
-      const yaw = 180 * ease(span(k, 0, 0.3));
-      a.station(answer, 0, ax, ay, yaw, up);
-      const [HOLD_X, HOLD_Z] = [0.22, 1.42];
       // O jogador humano corre a porta para o lado; o braço já entra na altura da abertura e sai reto
-      door.position.z = -DOOR_SLIDE * ease(span(t, 0.465, 0.505)) * (1 - ease(span(t, 0.6, 0.64)));
-      const pick = ease(span(t, 0.43, 0.48)) * (1 - ease(span(t, 0.58, 0.625)));
-      const put = ease(span(t, 0.755, 0.83)) * (1 - ease(span(t, 0.92, 0.97)));
-      const reach: [number, number] = [
-        mix(mix(HOLD_X, shelf[0] - (L - 0.84), pick), 1.87 - POLE, put),
-        mix(mix(HOLD_Z, shelf[2] + 0.15, pick), 1.36, put),
-      ];
-      answer.aim(...reach);
-      const two = coneAt.length + 1;
-      const [cos, sin] = [Math.cos(rad(yaw)), Math.sin(rad(yaw))];
-      if (up <= 0) return cones.hide(two);
-      if (t < 0.53) return cones.set(two, [shelf[0], shelf[1], shelf[2] - (1 - up) * 2.2]);
-      const drop = ease(span(t, 0.865, 0.9));
-      // O cone vai de lado na garra e endireita quando o braço desce para a frente
-      const lean = answer.tilt() * (1 - ease(span(t, 0.53, 0.545) < 1 ? 1 - span(t, 0.53, 0.545) : 0)) * (1 - drop);
-      spin.setFromUnitVectors(Y, new THREE.Vector3(-Math.sin(lean) * cos, Math.cos(lean), Math.sin(lean) * sin).normalize());
-      const held = new THREE.Vector3(0, -0.15, 0).applyQuaternion(spin);
-      const c: V3 = [ax + reach[0] * cos + held.x, ay + reach[0] * sin - held.z, reach[1] + held.y - (1 - up) * 1.6];
-      if (drop > 0) cones.set(two, [mix(1.87 - reach[0] + held.x, POLE, drop), goal, mix(1.36 + held.y, REST, drop) - (1 - up) * 1.6], spin);
-      else cones.set(two, c, spin);
+      door.position.z = -DOOR_SLIDE * ease(span(t, 0.37, 0.405)) * (1 - ease(span(t, 0.5, 0.53)));
+
+      // Tração comum: o corpo segue sempre a direção do movimento. Ele volta de ré e entrega por cima
+      const L = FIELDS[0].L;
+      let [ax, ay, yaw] = [track([[0, L - 1.75], [0.38, L - 1.75], [0.425, L - 0.84], [0.445, L - 0.84], [0.475, L - 1.3]], t), LANE, 0];
+      if (t > 0.475 && t < 0.76) {
+        const k = ease(span(t, 0.475, 0.66));
+        const [at, along] = [back.getPointAt(k), back.getTangentAt(k)];
+        [ax, ay, yaw] = [at.x, at.y, (Math.atan2(-along.y, -along.x) * 180) / Math.PI];
+      } else if (t >= 0.76) {
+        ax = track([[0.76, GOAL.stop], [0.785, 2.2], [0.88, 2.2], [0.965, CHARGE.x]], t);
+        ay = track([[0.815, CUBE_ROWS[2]], [0.85, CLIMB]], t);
+        yaw = track([[0.785, 0], [0.815, -90], [0.85, -90], [0.88, 0]], t);
+      }
+      a.station(answer, 0, ax, ay, yaw, up);
+
+      // A plataforma cede para o lado do robô e nivela quando ele chega ao centro
+      const on = t < 0.88 ? -9 : ax - CHARGE.x;
+      const lean = rad(9) * ease(span(on, -0.8, -0.5)) * (1 - ease(span(on, -0.24, -0.03)));
+      const [c, s] = [Math.cos(lean), Math.sin(lean)];
+      platform.rotation.z = lean;
+      platform.position.set(CHARGE.x - (c * CHARGE.x - s * 0.1), 0.1 - (s * CHARGE.x + c * 0.1), 0);
+      if (on > -1.4) {
+        const floor = (d: number) => Math.max(0, 0.23 * clamp01((0.965 - Math.abs(d)) / 0.355) + (Math.abs(d) < 0.965 ? d * Math.tan(lean) : 0));
+        const [rear, front] = [floor(on - 0.27), floor(on + 0.27)];
+        answer.group.position.y += Math.max((rear + front) / 2, floor(on) - 0.035);
+        answer.group.rotation.z = Math.atan2(front - rear, 0.54);
+      }
+
+      // Braço em ângulo e alcance, medidos no pivô: 90 graus é para cima, mais que isso é para trás
+      const pick = Math.atan2(0.49, 0.66);
+      const angle = track([[0, 1.25], [0.335, 1.25], [0.378, pick], [0.468, pick], [0.51, 1.35], [0.575, 1.35], [0.665, rad(159)], [0.735, rad(159)], [0.785, 1.6]], t);
+      const reach = track([[0, 0.8], [0.335, 0.8], [0.378, 0.822], [0.468, 0.822], [0.51, 0.8], [0.655, 0.8], [0.695, 1.47], [0.728, 1.47], [0.762, 0.8]], t);
+      answer.aim(PIVOT[0] + reach * Math.cos(angle), PIVOT[2] + reach * Math.sin(angle));
+
+      const two = cubeAt.length;
+      if (up <= 0) return cubes.hide(two);
+      if (t < 0.43) return cubes.set(two, [L - 0.2, LANE, 1.095 - (1 - up) * 2.2]);
+      // Preso na garra, o cubo gira junto com o braço
+      const [ca, sa] = [Math.cos(angle), Math.sin(angle)];
+      const [u, w] = [reach + 0.031, -0.092 * (1 - ease(span(t, 0.475, 0.55)))];
+      const ahead = PIVOT[0] + u * ca - w * sa;
+      const held: V3 = [ax + ahead * Math.cos(rad(yaw)), ay + ahead * Math.sin(rad(yaw)), PIVOT[2] + u * sa + w * ca];
+      const drop = span(t, 0.705, 0.73);
+      spin.setFromAxisAngle(Y, rad(yaw)).multiply(roll.setFromAxisAngle(SIDE, mix(angle - pick, Math.PI / 2, ease(drop))));
+      if (drop > 0) {
+        const from = GOAL.stop + PIVOT[0] + 1.501 * Math.cos(rad(159));
+        cubes.set(two, [mix(from, GOAL.x, ease(drop)), CUBE_ROWS[2], mix(PIVOT[2] + 1.501 * Math.sin(rad(159)), GOAL.z, drop * drop) - (1 - up) * 1.6], spin);
+      } else cubes.set(two, [held[0], held[1], held[2] - (1 - up) * 1.6], spin);
     },
     // 2024: o Garuttinho abre a jogada e o Predator, de swerve, faz a mesma coisa mais rápido
     (t, up, sunk) => {
@@ -327,7 +357,7 @@ export async function createField(host: HTMLElement, { labels, still, onLost }: 
       const l = u - 2 * year;
       const show = !still && (robot ? (l > 0.92 && l < 1.7) || u > 8.75 : year === active && l > (year ? 0.4 : -0.05) && l < 0.82);
       el.style.opacity = show ? "1" : "0";
-      if (robot) at.copy(robot.r.group.position).setY(HEAD[robots.indexOf(robot)]);
+      if (robot) at.copy(robot.r.group.position).setY(HEAD[robots.indexOf(robot)] + Math.max(0, robot.r.group.position.y));
       a.pin(el, at);
     }
   };

@@ -14,7 +14,7 @@ const YEARS: { year: number; slug: string; game: string; field: string; play?: s
     slug: "2023-charged-up",
     game: "Charged Up",
     field: "Cones e cubos vão para uma grade de três alturas. No fim, os robôs sobem na charge station e precisam deixá-la nivelada.",
-    play: "O Tank Tails, da nossa estreia, encosta na grade e põe o cone na haste mais alta. O The Answer, feito a partir dos erros dele, pega o cone na prateleira do jogador humano, atravessa a quadra e pontua no mesmo nível.",
+    play: "O Tank Tails, da nossa estreia, encosta na grade e põe o cone na haste mais alta. O The Answer, feito a partir dos erros dele, busca um cubo com o jogador humano, volta de ré, passa o braço por cima para entregar no alto e sobe na charge station.",
   },
   {
     year: 2024,
@@ -65,7 +65,7 @@ const LABELS = [
 const ROBOTS = ["Tank Tails", "The Answer", "Garuttinho", "Predator", "Arak", "Pharaoh"];
 
 /** 2023 e 2024 têm dois robôs jogando, então a parte da jogada pede mais rolagem: [início, fim, peso]. */
-const SLOW: [number, number, number][] = [[0.88, 1.66, 2.4], [2.88, 3.66, 1.7]];
+const SLOW: [number, number, number][] = [[0.88, 1.66, 3], [2.88, 3.66, 1.7]];
 const RUN = LAST + SLOW.reduce((n, [a, b, w]) => n + (b - a) * (w - 1), 0);
 /** Quanto de rolagem leva até o instante `u`, e o contrário. */
 const toScroll = (u: number) => SLOW.reduce((n, [a, b, w]) => n + Math.max(0, Math.min(u, b) - a) * (w - 1), u);

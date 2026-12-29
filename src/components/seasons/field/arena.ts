@@ -15,7 +15,7 @@ import type { Robot } from "./robots";
 const FOV = 28;
 const TAN = Math.tan(rad(FOV / 2));
 /** Bolas a mais, para as jogadas e para a caçamba do Pharaoh. */
-export const SPARE = { fuel: 44 + 15, cones: 2, notes: 2, corals: 4 };
+export const SPARE = { fuel: 44 + 15, cones: 1, cubes: 1, notes: 2, corals: 4 };
 
 export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 export const ease = (x: number) => x * x * (3 - 2 * x);
@@ -257,7 +257,7 @@ export async function createArena(host: HTMLElement, onLost: () => void) {
   const fuelAt = [...FUEL.pile, ...doubled(3, FUEL.side)];
 
   const cones = add(0, coneGeo, PIECES.cone, coneAt.length + SPARE.cones);
-  const cubes = add(0, cubeGeo, PIECES.cube, cubeAt.length);
+  const cubes = add(0, cubeGeo, PIECES.cube, cubeAt.length + SPARE.cubes);
   const notes = add(1, noteGeo, PIECES.note, noteAt.length + SPARE.notes);
   const storedNotes = add(1, noteGeo, PIECES.note, noteStill.length);
   const corals = add(2, coralGeo, PIECES.coral, markAt.length + SPARE.corals);
@@ -324,7 +324,7 @@ export async function createArena(host: HTMLElement, onLost: () => void) {
     const { L, W } = FIELDS[year];
     r.group.visible = up > 0.001;
     r.group.position.set(x - L / 2, -(1 - ease(up)) * r.height, W / 2 - y);
-    r.group.rotation.y = rad(yaw);
+    r.group.rotation.set(0, rad(yaw), 0);
   };
 
   // ───────────── Câmera ─────────────
@@ -407,7 +407,7 @@ export async function createArena(host: HTMLElement, onLost: () => void) {
 
   return {
     renderer, scene, camera, art, mats, clipped, solid, fine, years, edges, surround, elements, station, frame, look, spot, pin, watch, dispose, spin,
-    items: { cones, cubes, notes, corals, algae, fuel, coneAt, noteAt, markAt, algaeAt, fuelAt },
+    items: { cones, cubes, notes, corals, algae, fuel, coneAt, cubeAt, noteAt, markAt, algaeAt, fuelAt },
   };
 }
 export type Arena = Awaited<ReturnType<typeof createArena>>;

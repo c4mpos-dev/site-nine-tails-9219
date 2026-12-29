@@ -141,12 +141,10 @@ export function pharaoh(m: Materials, color = BLUE): Robot {
 export const HOPPER = Array.from({ length: 15 }, (_, i): V3 => [-0.27 + (i % 3) * 0.17, -0.25 + Math.floor(i / 3) * 0.125, 0.53 + (i % 2) * 0.02]);
 
 /** Pivô do braço do The Answer. */
-const PIVOT: V3 = [-0.1, 0, 0.66];
+export const PIVOT: V3 = [-0.1, 0, 0.66];
 export type TheAnswer = Robot & {
-  /** Leva o centro do cone até (à frente, altura), medidos do centro do robô no chão. */
+  /** Leva a garra até (à frente, altura), medidos do centro do robô no chão. Atrás do robô, `ahead` é negativo. */
   aim: (ahead: number, up: number) => void;
-  /** Inclinação do cone em relação à vertical, em radianos, para quem desenha a peça. */
-  tilt: () => number;
 };
 export function theAnswer(m: Materials, color = BLUE): TheAnswer {
   const group = new THREE.Group();
@@ -189,10 +187,10 @@ export function theAnswer(m: Materials, color = BLUE): TheAnswer {
   const tip = stage(-0.34, 0.7, 0.044, C.alu, (q) => {
     // Garra: duas chapas claras e as rodinhas verdes que puxam a peça
     for (const s of [-1, 1]) {
-      q.panel([[0.62, s * 0.075, -0.07], [0.62, s * 0.075, 0.07], [0.86, s * 0.105, 0.09], [0.86, s * 0.105, -0.09]], C.sheet, "metal");
-      for (const z of [-0.055, 0.055]) q.pipe([0.8, s * 0.09, z - 0.03], [0.8, s * 0.09, z + 0.03], 0.042, GREEN, "matte", 16);
+      q.panel([[0.62, s * 0.12, -0.07], [0.62, s * 0.12, 0.07], [0.86, s * 0.15, 0.09], [0.86, s * 0.15, -0.09]], C.sheet, "metal");
+      for (const z of [-0.055, 0.055]) q.pipe([0.8, s * 0.142, z - 0.03], [0.8, s * 0.142, z + 0.03], 0.042, GREEN, "matte", 16);
     }
-    q.box([0.68, 0, 0], [0.09, 0.16, 0.1], C.black);
+    q.box([0.66, 0, 0], [0.07, 0.25, 0.1], C.black);
   });
   const GRIP = 0.8;
   const aim = (ahead: number, up: number) => {
@@ -203,7 +201,7 @@ export function theAnswer(m: Materials, color = BLUE): TheAnswer {
     tip.position.x = out;
   };
   aim(0.25, 1.38);
-  return { group, height: 1.6, aim, tilt: () => arm.rotation.z };
+  return { group, height: 1.6, aim };
 }
 
 /** Por onde a note sai do Garuttinho: pelas rodas de cima, passando por trás. */
