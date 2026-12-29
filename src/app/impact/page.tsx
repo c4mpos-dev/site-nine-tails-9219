@@ -30,7 +30,7 @@ export default function ImpactPage() {
         kicker="Impacto"
         title="Robótica na rede pública de Resende"
         lead="O Nine Learns já passou por 5 escolas públicas de Resende, com 6.222 crianças, e o material está com 55 equipes em 16 países."
-        image={{ src: "/team/2025-maua-escola-visita.webp", alt: "Alunos da Escola Francisco Quirino Diniz, em Mauá, com os projetos feitos na visita da Nine Tails", position: "50% 55%" }}
+        image={{ src: "/team/2025-maua-escola-visita.webp", alt: "Alunos da Escola Francisco Quirino Diniz, em Mauá, com os projetos feitos na visita da Nine Tails", position: "50% 55%", wide: true }}
       >
         <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-4">
           {numbers.map((x) => (
