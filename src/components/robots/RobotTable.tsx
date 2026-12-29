@@ -9,7 +9,7 @@ import { RobotBlueprint } from "./RobotBlueprint";
 export function RobotTable({ robots }: { robots: Robot[] }) {
   const th = "px-4 py-3 text-left font-mono text-[11px] font-normal uppercase tracking-[0.2em] text-muted";
   return (
-    <div className="overflow-x-auto rounded-lg border border-line [scrollbar-width:thin]">
+    <div className="relative overflow-x-auto rounded-lg border border-line [scrollbar-width:thin]">
       <table className="w-full min-w-[760px] text-sm">
         <thead className="bg-surface">
           <tr className="border-b border-line">

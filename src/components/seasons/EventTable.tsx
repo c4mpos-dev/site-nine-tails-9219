@@ -7,7 +7,7 @@ const kindLabel = { regional: "Regional", championship: "Mundial", offseason: "O
 /** Campanha da temporada em tabela: até onde a raposa foi em cada evento e o que trouxe de lá. */
 export function EventTable({ events }: { events: EventResult[] }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-line">
+    <div className="relative overflow-x-auto rounded-lg border border-line">
       <table className="w-full min-w-[560px] text-left text-sm">
         <thead className="bg-surface text-xs uppercase tracking-wider text-muted">
           <tr>

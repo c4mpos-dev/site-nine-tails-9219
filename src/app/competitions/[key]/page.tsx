@@ -122,7 +122,7 @@ export default async function CompetitionPage({ params }: PageProps<"/competitio
                   <MatchStrip title={event.shortName} matches={ms} max={max} names={namesFor(ms)} />
                   <MatchLegend />
                 </div>
-                <div className="mt-8 overflow-x-auto rounded-lg border border-line">
+                <div className="relative mt-8 overflow-x-auto rounded-lg border border-line">
                   <table className="w-full min-w-[560px] text-left text-sm">
                     <thead className="bg-surface text-xs uppercase tracking-wider text-muted">
                       <tr>
