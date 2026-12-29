@@ -31,9 +31,8 @@ const onMotion = (cb: () => void) => {
 /** Escolha uma partida e ela aparece na quadra do ano, com as seis equipes e o placar. */
 export function Replay({ events, info }: { events: ReplayEvent[]; info: Info }) {
   const all = events.flatMap((e) => e.matches.map((m) => ({ e, m, id: replayId(e.key, m[1]) })));
-  const [picked, setPicked] = useState<string | null>(null);
   const hash = useSyncExternalStore(onHash, () => window.location.hash.slice(1), () => "");
-  const i = Math.max(0, all.findIndex((x) => x.id === (picked ?? hash)));
+  const i = Math.max(0, all.findIndex((x) => x.id === hash));
   const { e, m, id } = all[i];
   const [, label, side, allies, opponents, ours, theirs, result, vid] = m;
 
@@ -84,8 +83,9 @@ export function Replay({ events, info }: { events: ReplayEvent[]; info: Info }) 
   }, [key]);
 
   const go = (next: string) => {
-    setPicked(next);
     window.history.replaceState(null, "", `#${next}`);
+    // replaceState não avisa ninguém: o endereço é quem diz qual partida está na tela
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
   };
   const drag = useRef<number | null>(null);
 

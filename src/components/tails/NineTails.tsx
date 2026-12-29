@@ -61,7 +61,7 @@ export function NineTails({ tails }: { tails: TailInfo[] }) {
 
   const t = tails[at];
   return (
-    <section className="relative overflow-hidden bg-brand text-brand-ink lg:h-[calc(100svh-4rem)] lg:min-h-[42rem]" aria-label="As nove caudas">
+    <section className={cn("relative overflow-hidden bg-brand text-brand-ink lg:min-h-[42rem]", state !== "off" && "lg:h-[calc(100svh-4rem)]")} aria-label="As nove caudas">
       <div className={cn("relative h-[44svh] min-h-80 lg:absolute lg:inset-0 lg:h-full", state === "off" && "hidden lg:block")}>
         <div ref={host} role="img" aria-label="Raposa de metal com nove caudas" className={cn("absolute inset-0 transition-opacity duration-700 [&>canvas]:size-full", state === "on" ? "opacity-100" : "opacity-0")} />
         {state === "off" && <Image src="/brand/emblem.webp" alt="" width={640} height={584} className="absolute right-[8%] top-1/2 hidden w-[42%] -translate-y-1/2 lg:block" />}
