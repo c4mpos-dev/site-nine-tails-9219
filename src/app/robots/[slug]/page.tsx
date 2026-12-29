@@ -8,11 +8,13 @@ import { Container } from "@/components/ui/Container";
 import { Loop } from "@/components/ui/Loop";
 import { RobotBlueprint } from "@/components/robots/RobotBlueprint";
 import { BeforeAfter } from "@/components/robots/BeforeAfter";
+import { RobotTour } from "@/components/robots/RobotTour";
 import { TankTails3D } from "@/components/robots/TankTails3D";
 import { MatchLegend, MatchStrip } from "@/components/seasons/MatchStrip";
 import { Trophy } from "@/components/graphics/Trophies";
 import { getRobot, robots, type Robot } from "@/content/robots";
 import { getSeason } from "@/content/seasons";
+import { tours } from "@/content/tours";
 import { awards } from "@/content/awards";
 import { matchEvents } from "@/content/allies";
 import { byEvent, namesFor } from "@/lib/matchStats";
@@ -90,6 +92,7 @@ export default async function RobotPage({ params }: PageProps<"/robots/[slug]">)
   const next = robots[idx + 1];
   const number = robot.order.replace(/\D/g, "");
 
+  const tour = tours[robot.slug];
   const robotAwards = awards.filter((a) => robot.awards?.includes(a.id));
   const events = (robot.matchEvents ?? [])
     .map((key) => ({ key, ...matchEvents[key], matches: byEvent(key) }))
@@ -98,76 +101,85 @@ export default async function RobotPage({ params }: PageProps<"/robots/[slug]">)
   const best = all.reduce((m, x) => Math.max(m, x[5]), 0);
   const max = Math.max(1, best);
 
+  const prizes = robotAwards.length > 0 && (
+    <ul className="mt-6 flex flex-wrap gap-2">
+      {robotAwards.map((a) => (
+        <li key={a.id}>
+          <Link
+            href={`/awards#${a.id}`}
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-1 text-sm font-bold hover:border-accent"
+          >
+            <span className="size-1.5 rotate-45 bg-accent" /> {a.title}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <>
-      {/* Topo: ficha do robô */}
-      <section className="relative isolate overflow-hidden border-b border-line bg-tint">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(#9e19b8_1px,transparent_1px),linear-gradient(90deg,#9e19b8_1px,transparent_1px)] [background-size:48px_48px]"
-        />
-        <Container className="grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_1.15fr]">
-          <div className="relative">
-            <span aria-hidden className="heading pointer-events-none absolute -left-2 -top-16 -z-10 text-[11rem] leading-none text-transparent [-webkit-text-stroke:1.5px_rgb(181_88_199/0.3)] sm:text-[14rem]">
-              #{number}
-            </span>
-            <nav aria-label="Trilha" className="mb-6 flex flex-wrap gap-2 text-sm text-muted">
-              <Link href="/" className="hover:text-fg">
-                Início
-              </Link>
-              <span aria-hidden>/</span>
-              <Link href="/robots" className="hover:text-fg">
-                Robôs
-              </Link>
-            </nav>
-            <p className="kicker">
-              {robot.order} · {season?.game} {robot.year}
-            </p>
-            <h1 className="heading mt-3 text-6xl sm:text-8xl">{robot.name}</h1>
-            <p className="mt-4 max-w-md text-xl leading-relaxed text-muted">{robot.tagline}</p>
-            {robotAwards.length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {robotAwards.map((a) => (
-                  <li key={a.id}>
-                    <Link
-                      href={`/awards#${a.id}`}
-                      className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-1 text-sm font-bold hover:border-accent"
-                    >
-                      <span className="size-1.5 rotate-45 bg-accent" /> {a.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-          <div className="relative">
-            <Corners />
-            <div
-              className={cn("relative aspect-[4/3] overflow-hidden rounded-md bg-surface-2", robot.photo && "zoomable")}
-              {...(robot.photo ? zoom(robot.photo, `Robô ${robot.name}`) : {})}
-            >
-              {robot.photo ? (
-                <Image
-                  quality={90}
-                  src={robot.photo}
-                  alt={`Robô ${robot.name}`}
-                  fill
-                  sizes="(min-width:1024px) 55vw, 100vw"
-                  loading="eager"
-                  fetchPriority="high"
-                  className="object-cover"
-                  style={robot.photoPosition ? { objectPosition: robot.photoPosition } : undefined}
-                />
-              ) : (
-                <div className="absolute inset-0 grid place-items-center">
-                  <RobotBlueprint drivetrain={robot.drivetrain} className="h-[70%] w-[70%] text-[#b558c7]" />
-                  <p className="absolute bottom-3 text-xs text-muted">Planta ilustrativa da base. A foto entra em breve.</p>
-                </div>
-              )}
+      {/* Topo: o passeio pelas peças, para quem já tem um, ou a foto com o nome */}
+      {tour && (
+        <RobotTour tour={tour} kicker={`${robot.order}, ${season?.game} ${robot.year}`} tagline={robot.tagline}>
+          {prizes}
+        </RobotTour>
+      )}
+      {!tour && (
+        <section className="relative isolate overflow-hidden border-b border-line bg-tint">
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(#9e19b8_1px,transparent_1px),linear-gradient(90deg,#9e19b8_1px,transparent_1px)] [background-size:48px_48px]"
+          />
+          <Container className="grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_1.15fr]">
+            <div className="relative">
+              <span aria-hidden className="heading pointer-events-none absolute -left-2 -top-16 -z-10 text-[11rem] leading-none text-transparent [-webkit-text-stroke:1.5px_rgb(181_88_199/0.3)] sm:text-[14rem]">
+                #{number}
+              </span>
+              <nav aria-label="Trilha" className="mb-6 flex flex-wrap gap-2 text-sm text-muted">
+                <Link href="/" className="hover:text-fg">
+                  Início
+                </Link>
+                <span aria-hidden>/</span>
+                <Link href="/robots" className="hover:text-fg">
+                  Robôs
+                </Link>
+              </nav>
+              <p className="kicker">
+                {robot.order} · {season?.game} {robot.year}
+              </p>
+              <h1 className="heading mt-3 text-6xl sm:text-8xl">{robot.name}</h1>
+              <p className="mt-4 max-w-md text-xl leading-relaxed text-muted">{robot.tagline}</p>
+              {prizes}
             </div>
-          </div>
-        </Container>
-      </section>
+            <div className="relative">
+              <Corners />
+              <div
+                className={cn("relative aspect-[4/3] overflow-hidden rounded-md bg-surface-2", robot.photo && "zoomable")}
+                {...(robot.photo ? zoom(robot.photo, `Robô ${robot.name}`) : {})}
+              >
+                {robot.photo ? (
+                  <Image
+                    quality={90}
+                    src={robot.photo}
+                    alt={`Robô ${robot.name}`}
+                    fill
+                    sizes="(min-width:1024px) 55vw, 100vw"
+                    loading="eager"
+                    fetchPriority="high"
+                    className="object-cover"
+                    style={robot.photoPosition ? { objectPosition: robot.photoPosition } : undefined}
+                  />
+                ) : (
+                  <div className="absolute inset-0 grid place-items-center">
+                    <RobotBlueprint drivetrain={robot.drivetrain} className="h-[70%] w-[70%] text-[#b558c7]" />
+                    <p className="absolute bottom-3 text-xs text-muted">Planta ilustrativa da base. A foto entra em breve.</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* O Tank Tails em 3D, repetindo a jogada da Charged Up (só ele tem modelo) */}
       {robot.slug === "tank-tails" && (
@@ -186,7 +198,7 @@ export default async function RobotPage({ params }: PageProps<"/robots/[slug]">)
       )}
 
       {/* Ficha técnica */}
-      <section className="border-b border-line bg-surface">
+      <section id="ficha" className="scroll-mt-16 border-b border-line bg-surface">
         <Container>
           <dl className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-6 divide-line lg:gap-x-0 lg:grid-cols-4 lg:divide-x">
             <div className="py-6 lg:pr-6">
@@ -227,15 +239,19 @@ export default async function RobotPage({ params }: PageProps<"/robots/[slug]">)
         <div>
           <p className="kicker">A história</p>
           <p className="mt-4 text-lg leading-relaxed text-muted">{robot.description}</p>
-          <h2 className="heading mt-10 text-3xl">Destaques</h2>
-          <ol className="mt-5 space-y-4">
-            {robot.features.map((f, i) => (
-              <li key={f} className="flex gap-4">
-                <span className="heading text-2xl leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <span className="pt-0.5 text-lg">{f}</span>
-              </li>
-            ))}
-          </ol>
+          {!tour && (
+            <>
+              <h2 className="heading mt-10 text-3xl">Destaques</h2>
+              <ol className="mt-5 space-y-4">
+                {robot.features.map((f, i) => (
+                  <li key={f} className="flex gap-4">
+                    <span className="heading text-2xl leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="pt-0.5 text-lg">{f}</span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
         </div>
         <aside className="space-y-8">
           <div>
