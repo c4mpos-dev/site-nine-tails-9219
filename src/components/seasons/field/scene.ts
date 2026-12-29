@@ -139,13 +139,13 @@ export async function createField(host: HTMLElement, { labels, still, onLost }: 
       }
 
       // O jogador humano corre a porta para o lado; o braço já entra na altura da abertura e sai reto
-      // Só depois de virar o macarrão para o verde: antes disso o robô espera
-      human.signal(ease(span(t, 0.353, 0.38)) - ease(span(t, 0.5, 0.525)));
-      door.position.z = -DOOR_SLIDE * ease(span(t, 0.37, 0.405)) * (1 - ease(span(t, 0.5, 0.53)));
+      // O macarrão só vira para o verde com a garra já encaixada na peça; aí o robô pode sair com ela
+      human.signal(ease(span(t, 0.402, 0.43)) - ease(span(t, 0.5, 0.525)));
+      door.position.z = -DOOR_SLIDE * ease(span(t, 0.335, 0.362)) * (1 - ease(span(t, 0.5, 0.53)));
 
       // Tração comum: o corpo segue sempre a direção do movimento. Ele volta de ré e entrega por cima
       const L = FIELDS[0].L;
-      let [ax, ay, yaw] = [track([[0, L - 1.75], [0.38, L - 1.75], [0.425, L - 0.84], [0.445, L - 0.84], [0.475, L - 1.3]], t), LANE, 0];
+      let [ax, ay, yaw] = [track([[0, L - 1.75], [0.348, L - 1.75], [0.395, L - 0.84], [0.445, L - 0.84], [0.475, L - 1.3]], t), LANE, 0];
       if (t > 0.475 && t < 0.76) {
         const k = ease(span(t, 0.475, 0.66));
         const [at, along] = [back.getPointAt(k), back.getTangentAt(k)];
@@ -172,13 +172,13 @@ export async function createField(host: HTMLElement, { labels, still, onLost }: 
 
       // Braço em ângulo e alcance, medidos no pivô: 90 graus é para cima, mais que isso é para trás
       const pick = Math.atan2(0.49, 0.66);
-      const angle = track([[0, 1.25], [0.335, 1.25], [0.378, pick], [0.468, pick], [0.51, 1.35], [0.575, 1.35], [0.665, rad(159)], [0.735, rad(159)], [0.785, 1.6]], t);
-      const reach = track([[0, 0.8], [0.335, 0.8], [0.378, 0.822], [0.468, 0.822], [0.51, 0.8], [0.655, 0.8], [0.695, 1.47], [0.728, 1.47], [0.762, 0.8]], t);
+      const angle = track([[0, 1.25], [0.3, 1.25], [0.342, pick], [0.468, pick], [0.51, 1.35], [0.575, 1.35], [0.665, rad(159)], [0.735, rad(159)], [0.785, 1.6]], t);
+      const reach = track([[0, 0.8], [0.3, 0.8], [0.342, 0.822], [0.468, 0.822], [0.51, 0.8], [0.655, 0.8], [0.695, 1.47], [0.728, 1.47], [0.762, 0.8]], t);
       answer.aim(PIVOT[0] + reach * Math.cos(angle), PIVOT[2] + reach * Math.sin(angle));
 
       const two = cubeAt.length;
       if (up <= 0) return cubes.hide(two);
-      if (t < 0.43) return cubes.set(two, [L - 0.2, LANE, 1.095 - (1 - up) * 2.2]);
+      if (t < 0.44) return cubes.set(two, [L - 0.2, LANE, 1.095 - (1 - up) * 2.2]);
       // Preso na garra, o cubo gira junto com o braço
       const [ca, sa] = [Math.cos(angle), Math.sin(angle)];
       const [u, w] = [reach + 0.031, -0.092 * (1 - ease(span(t, 0.475, 0.55)))];

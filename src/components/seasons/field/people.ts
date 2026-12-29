@@ -2,8 +2,8 @@ import * as THREE from "three";
 import { C, Kit, v, type Materials, type V3 } from "./kit";
 
 /**
- * O jogador humano da substation em 2023. De longe era difícil ver se dava para pegar a peça, então
- * ele avisava com um macarrão de piscina: ponta vermelha para cima, espera; verde para cima, pode vir.
+ * O jogador humano da substation em 2023. De longe era difícil ver se a garra tinha encaixado na
+ * peça, então ele avisava com um macarrão de piscina: vermelho para cima, ainda não; verde, encaixou.
  */
 const SKIN = 0xc48e6c;
 const HAIR = 0x2b1c16;
