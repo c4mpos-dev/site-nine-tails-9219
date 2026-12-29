@@ -115,7 +115,9 @@ export default async function CompetitionPage({ params }: PageProps<"/competitio
             {ms.length > 0 ? (
               <>
                 <h2 className="heading text-3xl">Partidas</h2>
-                <p className="mt-2 text-muted">Todas as {ms.length} partidas, na ordem. Clique em uma barra ou em “Assistir” para ver o vídeo.</p>
+                <p className="mt-2 text-muted">
+                  Todas as {ms.length} partidas, na ordem. Clique em uma barra ou em “Assistir” para ver o vídeo, ou no número da partida para vê-la na quadra em 3D.
+                </p>
                 <div className="mt-6">
                   <MatchStrip title={event.shortName} matches={ms} max={max} names={namesFor(ms)} />
                   <MatchLegend />
@@ -137,7 +139,11 @@ export default async function CompetitionPage({ params }: PageProps<"/competitio
                         const v = videoOf(m);
                         return (
                           <tr key={m[1]}>
-                            <td className="px-4 py-3 font-mono font-bold">{m[1]}</td>
+                            <td className="px-4 py-3 font-mono font-bold">
+                              <Link href={`/replay#${key}-${m[1].toLowerCase()}`} className="text-link" aria-label={`Ver a partida ${m[1]} na quadra em 3D`}>
+                                {m[1]}
+                              </Link>
+                            </td>
                             <td className="px-4 py-3 text-muted">{m[3].map(team).join(" · ")}</td>
                             <td className="px-4 py-3 tabular-nums">
                               <span className={cn("font-bold", m[7] === "W" ? "text-win" : "text-fg")}>{m[5]}</span> x {m[6]}{" "}

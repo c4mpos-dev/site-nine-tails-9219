@@ -37,6 +37,7 @@ export class Pieces {
     this.mesh = new THREE.InstancedMesh(geo, mat, n);
     this.mesh.castShadow = this.mesh.receiveShadow = true;
     this.mesh.frustumCulled = false;
+    for (let i = 0; i < n; i++) this.hide(i);
   }
   set(i: number, p: V3, q: THREE.Quaternion = this.q.identity(), size = 1) {
     this.mesh.setMatrixAt(i, this.m.compose(v(p), q, this.s.setScalar(size)));

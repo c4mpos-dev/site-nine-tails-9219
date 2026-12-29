@@ -153,6 +153,9 @@ export default function RecordsPage() {
           </div>
           <div className="mt-10">
             <MatchTrail groups={groups} streak={r.streak.ids} />
+            <Link href="/replay" className="text-link mt-8 inline-block">
+              Reviver uma partida na quadra em 3D
+            </Link>
           </div>
         </Container>
       </section>
