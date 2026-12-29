@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { clamp01, createArena, ease, LYING, mix, noise, SLOPED, span, toward, Y, type Shot } from "./arena";
 import { BRANCH, CHARGE, CUBE_ROWS, DOOR_SLIDE, FIELDS, HUB, NOTES, POLES, REEF_AT, SPEAKER } from "./fields";
 import { C, Kit, rad, type V3 } from "./kit";
+import { humanPlayer } from "./people";
 import { ARAK, arak, garuttinho, GARUTTINHO_EXIT, HOPPER, PHARAOH_EXIT, pharaoh, PIVOT, PREDATOR_EXIT, predator, TANK, tankTails, theAnswer, track, type Robot } from "./robots";
 
 /**
@@ -23,10 +24,10 @@ const VIEWS: { wide: { az: number; el: number }; keys: Key[] }[] = [
     wide: { az: 24, el: 36 },
     keys: [
       { l: 0.98, az: 42, el: 24, at: [1.7, 2.1, 0.65], box: [2.7, 2.6, 1.6] },
-      { l: 1.13, az: 38, el: 24, at: [1.7, 2.1, 0.65], box: [2.7, 2.6, 1.6] },
+      { l: 1.09, az: 38, el: 24, at: [1.7, 2.1, 0.65], box: [2.7, 2.6, 1.6] },
       // O The Answer busca o cubo do outro lado, e a câmera volta com ele
-      { l: 1.17, az: -34, el: 26, at: [15.0, 6.3, 0.8], box: [3.0, 2.6, 1.7] },
-      { l: 1.25, az: -30, el: 26, at: [15.0, 6.3, 0.8], box: [3.0, 2.6, 1.7] },
+      { l: 1.14, az: -34, el: 24, at: [15.4, 6.3, 1.0], box: [2.8, 2.4, 1.9] },
+      { l: 1.25, az: -30, el: 24, at: [15.4, 6.3, 1.0], box: [2.8, 2.4, 1.9] },
       { l: 1.38, az: 40, el: 25, at: [1.9, 4.0, 0.8], box: [2.9, 2.6, 1.9] },
       { l: 1.48, az: 36, el: 25, at: [1.9, 3.9, 0.8], box: [2.9, 2.6, 1.9] },
       // E termina em cima da charge station
@@ -101,9 +102,13 @@ export async function createField(host: HTMLElement, { labels, still, onLost }: 
   scene.add(vagaGroup);
 
   // ───────────── As jogadas, com t de 0 a 1 ─────────────
-  // A porta do lado vermelho, onde o The Answer busca o cone
+  // A porta do lado vermelho, onde o The Answer busca o cubo
   const door = a.years[0].movers[a.years[0].movers.length - 1].o.children[1];
   const platform = a.years[0].movers[1].o.children[0];
+  // Atrás dela fica o jogador humano, que sobe junto com a substation
+  const human = humanPlayer(mats, [FIELDS[0].L + 0.42, 6.05]);
+  a.years[0].root.add(human.group);
+  a.years[0].movers.push({ o: human.group, height: human.height, delay: 0.28 });
   const roll = new THREE.Quaternion();
   const SIDE = new THREE.Vector3(0, 0, 1);
   /** O The Answer: faixa em que busca o cubo, onde sobe na charge station e a prateleira alta. */
@@ -134,6 +139,8 @@ export async function createField(host: HTMLElement, { labels, still, onLost }: 
       }
 
       // O jogador humano corre a porta para o lado; o braço já entra na altura da abertura e sai reto
+      // Só depois de virar o macarrão para o verde: antes disso o robô espera
+      human.signal(ease(span(t, 0.353, 0.38)) - ease(span(t, 0.5, 0.525)));
       door.position.z = -DOOR_SLIDE * ease(span(t, 0.37, 0.405)) * (1 - ease(span(t, 0.5, 0.53)));
 
       // Tração comum: o corpo segue sempre a direção do movimento. Ele volta de ré e entrega por cima

@@ -14,7 +14,7 @@ const YEARS: { year: number; slug: string; game: string; field: string; play?: s
     slug: "2023-charged-up",
     game: "Charged Up",
     field: "Cones e cubos vão para uma grade de três alturas. No fim, os robôs sobem na charge station e precisam deixá-la nivelada.",
-    play: "O Tank Tails, da nossa estreia, encosta na grade e põe o cone na haste mais alta. O The Answer, feito a partir dos erros dele, busca um cubo com o jogador humano, volta de ré, passa o braço por cima para entregar no alto e sobe na charge station.",
+    play: "O Tank Tails, da nossa estreia, encosta na grade e põe o cone na haste mais alta. O The Answer espera o jogador humano virar o macarrão de piscina para o verde, pega o cubo, volta de ré, entrega por cima e sobe na charge station.",
   },
   {
     year: 2024,
