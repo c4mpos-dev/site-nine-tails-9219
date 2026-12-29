@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { PageHero } from "@/components/layout/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ClipReveal } from "@/components/ui/ClipReveal";
@@ -54,34 +53,25 @@ export default function SeasonsPage() {
 
   return (
     <>
-      <PageHero
-        kicker="Temporadas"
-        title="Nossa trajetória na FRC"
-        lead={`${completedSeasons.length} temporadas e ${events.length} eventos desde 2023. Cada ano tem um jogo novo e um robô construído do zero.`}
-        image={{
-          src: "/team/2024-brasilia-estacao-pilotos.webp",
-          alt: "A drive team da Nine Tails na estação de pilotagem da Regional de Brasília 2024, com o número 9219 no placar e o speaker da Crescendo",
-          position: "50% 40%",
-        }}
-      >
-        <dl className="mt-10 grid max-w-4xl grid-cols-3 gap-6 sm:grid-cols-6">
-          {numbers.map((x) => (
-            <div key={x.k} className="border-t border-white/30 pt-3">
-              <dd className="heading text-4xl">
-                <Counter value={x.v} />
-              </dd>
-              <dt className="text-sm text-white/75">{x.k}</dt>
-            </div>
-          ))}
-        </dl>
-      </PageHero>
-
       <SeasonField photos={fieldPhotos} />
 
       {/* Os capítulos, do mais novo ao primeiro */}
       <span id="todas-as-temporadas" className="scroll-mt-16" />
       <Container className="py-16">
         <SectionHeading kicker="Capítulo a capítulo" title="Todas as temporadas" />
+        <p className="mt-4 max-w-2xl text-lg text-muted">
+          {completedSeasons.length} temporadas e {events.length} eventos desde 2023. Cada ano tem um jogo novo e um robô construído do zero.
+        </p>
+        <dl className="mt-8 grid max-w-4xl grid-cols-3 gap-6 sm:grid-cols-6">
+          {numbers.map((x) => (
+            <div key={x.k} className="border-t border-line pt-3">
+              <dd className="heading text-4xl">
+                <Counter value={x.v} />
+              </dd>
+              <dt className="text-sm text-muted">{x.k}</dt>
+            </div>
+          ))}
+        </dl>
         <div className="mt-12 space-y-16 lg:space-y-24">
           {[...seasons].reverse().map((s) => {
             const team = teamPhotos[s.slug]?.[0];

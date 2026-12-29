@@ -128,7 +128,10 @@ export function SeasonField({ photos }: { photos: Record<string, { src: string; 
       });
       if (gone) return made.dispose();
       scene.current = made;
-      sync(true);
+      // Quem abre a página no topo vê a primeira quadra subir
+      if (!still && Math.abs(el.getBoundingClientRect().top) < 10) made.setTarget(-0.7, true);
+      else sync(true);
+      sync();
       setReady(true);
     };
     // O three.js só é baixado quando a seção está chegando
@@ -172,10 +175,10 @@ export function SeasonField({ photos }: { photos: Record<string, { src: string; 
     <section
       ref={section}
       aria-labelledby="quadras"
-      className="relative bg-brand text-brand-ink"
+      className="relative -mt-16 bg-brand text-brand-ink"
       style={flat ? undefined : { height: `${RUN * 75 + 100}svh` }}
     >
-      <div ref={stage} className={cn("overflow-hidden", flat ? "flex flex-col gap-8 py-16" : "sticky top-0 h-svh")}>
+      <div ref={stage} className={cn("overflow-hidden", flat ? "flex flex-col gap-8 pb-16 pt-28" : "sticky top-0 h-svh")}>
         <div
           ref={host}
           role="img"
@@ -222,12 +225,12 @@ export function SeasonField({ photos }: { photos: Record<string, { src: string; 
         )}
 
         <div className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6", flat ? "contents" : "pointer-events-none absolute inset-0")}>
-          <h2
+          <h1
             id="quadras"
             className={cn("heading text-2xl sm:text-3xl", flat ? "order-1 mx-auto w-full max-w-6xl px-4 sm:px-6" : "absolute left-4 top-24 sm:left-6")}
           >
             Todo ano, uma quadra nova
-          </h2>
+          </h1>
 
           <div className={cn(flat ? "order-4 mx-auto w-full max-w-6xl px-4 sm:px-6" : "absolute inset-x-4 bottom-20 sm:inset-x-6 lg:bottom-[17%] lg:w-[21.5rem]")}>
             <ol className="grid">
@@ -243,10 +246,10 @@ export function SeasonField({ photos }: { photos: Record<string, { src: string; 
                       on ? "opacity-100" : cn("invisible opacity-0", i < at.year ? "-translate-y-4" : "translate-y-4"),
                     )}
                   >
-                    <h3 className="heading">
+                    <h2 className="heading">
                       <span className="block text-2xl text-band-accent sm:text-3xl">{y.year}</span>
                       <span className="block text-5xl sm:text-6xl lg:text-7xl">{y.game}</span>
-                    </h3>
+                    </h2>
                     <div className={cn("mt-3 text-base leading-relaxed text-white/90 sm:text-lg", !flat && "grid")}>
                       <p className={cn(!flat && "col-start-1 row-start-1 transition duration-500", !flat && on && at.play && "-translate-y-3 opacity-0")}>{y.field}</p>
                       {y.play && (
