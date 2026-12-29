@@ -9,6 +9,8 @@ import { Loop } from "@/components/ui/Loop";
 import { RobotBlueprint } from "@/components/robots/RobotBlueprint";
 import { BeforeAfter } from "@/components/robots/BeforeAfter";
 import { TankTails3D } from "@/components/robots/TankTails3D";
+import { RobotPlay3D } from "@/components/robots/RobotPlay3D";
+import type { PlaySlug } from "@/components/robots/robotPlays";
 import { MatchLegend, MatchStrip } from "@/components/seasons/MatchStrip";
 import { Trophy } from "@/components/graphics/Trophies";
 import { getRobot, robots, type Robot } from "@/content/robots";
@@ -21,6 +23,23 @@ import { zoom } from "@/lib/zoom";
 import { pageMeta } from "@/lib/seo";
 
 const driveTerm = (d: string) => (/swerve/i.test(d) ? "swerve" : /omni/i.test(d) ? "omni" : "tank");
+
+/** A jogada em 3D de cada robô. Sem `slug`, é o modelo próprio do Tank Tails. */
+const PLAYS: Record<string, { slug?: PlaySlug; title: string; text: string }> = {
+  "tank-tails": {
+    title: "A jogada da Charged Up",
+    text: "O modelo do Tank Tails pega o cone no chão, sobe o braço e pontua na haste, como em quadra em 2023.",
+  },
+  "the-answer": {
+    slug: "the-answer",
+    title: "A jogada da Charged Up",
+    text: "O The Answer busca o cubo com o jogador humano, cruza a quadra de ré e entrega no alto, passando o braço por cima.",
+  },
+  garuttinho: { slug: "garuttinho", title: "A jogada da Crescendo", text: "O Garuttinho pega a note no chão, volta de ré e lança no speaker." },
+  predator: { slug: "predator", title: "A jogada da Crescendo", text: "De swerve, o Predator busca uma note de cada lado e lança as duas no speaker." },
+  arak: { slug: "arak", title: "A jogada da Reefscape", text: "O Arak coloca um coral em cada nível do reef, do L1 ao L4." },
+  pharaoh: { slug: "pharaoh", title: "A jogada da Rebuilt", text: "O Pharaoh recolhe o fuel do chão, para perto do hub e lança tudo lá dentro." },
+};
 
 export function generateStaticParams() {
   return robots.map((r) => ({ slug: r.slug }));
@@ -85,6 +104,7 @@ export default async function RobotPage({ params }: PageProps<"/robots/[slug]">)
   const robot = getRobot(slug);
   if (!robot) notFound();
   const season = getSeason(robot.seasonSlug);
+  const play = PLAYS[robot.slug];
   const idx = robots.indexOf(robot);
   const prev = robots[idx - 1];
   const next = robots[idx + 1];
@@ -169,18 +189,20 @@ export default async function RobotPage({ params }: PageProps<"/robots/[slug]">)
         </Container>
       </section>
 
-      {/* O Tank Tails em 3D, repetindo a jogada da Charged Up (só ele tem modelo) */}
-      {robot.slug === "tank-tails" && (
+      {/* A jogada em 3D, em loop */}
+      {play && (
         <section className="border-b border-line">
           <Container className="grid items-center gap-6 py-12 lg:grid-cols-[1fr_1.4fr]">
             <div>
               <p className="kicker">Em 3D</p>
-              <h2 className="heading mt-3 text-4xl sm:text-5xl">A jogada da Charged Up</h2>
-              <p className="mt-4 max-w-md leading-relaxed text-muted">
-                O modelo do Tank Tails pega o cone no chão, sobe o braço e pontua na haste, como em quadra em 2023.
-              </p>
+              <h2 className="heading mt-3 text-4xl sm:text-5xl">{play.title}</h2>
+              <p className="mt-4 max-w-md leading-relaxed text-muted">{play.text}</p>
             </div>
-            <TankTails3D className="aspect-[4/3] w-full" />
+            {play.slug ? (
+              <RobotPlay3D slug={play.slug} label={`${robot.name} em 3D. ${play.text}`} className="aspect-[4/3] w-full" />
+            ) : (
+              <TankTails3D className="aspect-[4/3] w-full" />
+            )}
           </Container>
         </section>
       )}
