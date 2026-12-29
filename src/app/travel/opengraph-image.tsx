@@ -7,9 +7,9 @@ export const contentType = "image/jpeg";
 
 export default function Image() {
   return ogCard({
-    kicker: "Painel de embarque",
+    kicker: "Viagens",
     title: "Saindo de Resende",
-    lead: "Todas as viagens de competição da equipe, de Brasília a Houston.",
+    lead: "As competições oficiais e os off-seasons, de Brasília a Houston.",
     photo: {
       src: "/team/2023-houston-space-center.webp",
       position: "50% 40%"

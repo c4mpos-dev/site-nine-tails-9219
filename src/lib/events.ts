@@ -16,20 +16,6 @@ const museumWing: Record<string, [room: string, wing: string]> = {
   "2026-sao-paulo": ["rebuilt", "Ala São Paulo"],
 };
 
-/** Cidade da viagem (painel de embarque) de cada competição. */
-const tripCode: Record<string, string> = {
-  "2023-brasilia": "BSB",
-  "2023-houston": "HOU",
-  "2023-rio": "RIO",
-  "2024-brasilia": "BSB",
-  "2024-cuiaba": "CGB",
-  "2025-brasilia": "BSB",
-  "2025-sao-paulo": "SAO",
-  "2025-porto-alegre": "POA",
-  "2026-sao-paulo": "SAO",
-  "2026-osasco": "OSA",
-};
-
 const months = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
 /** Primeiro dia do evento a partir de "16–18 mar 2023" ou "28 fev – 2 mar 2024". */
@@ -55,7 +41,7 @@ export const competitions: Competition[] = seasons.flatMap((season) =>
   season.events.map((event) => {
     const w = museumWing[event.key];
     const photos = w ? (rooms.find((r) => r.id === w[0])?.wings.find((x) => x.name === w[1])?.pieces ?? []) : [];
-    const trip = trips.find((t) => t.code === tripCode[event.key] && t.date.endsWith(String(season.year)));
+    const trip = trips.find((t) => t.key === event.key);
     return {
       key: event.key,
       event,

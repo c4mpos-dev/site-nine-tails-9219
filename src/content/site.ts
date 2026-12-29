@@ -50,7 +50,7 @@ export const navMore = [
   { href: "/alumni", label: "Alumni", note: "Quem passou pela raposa e onde está hoje" },
   { href: "/records", label: "Recordes", note: "As 122 partidas em números" },
   { href: "/pioneers", label: "Os pioneiros", note: "O diário da primeira temporada" },
-  { href: "/travel", label: "Viagens", note: "Todas as competições, de Brasília a Houston" },
+  { href: "/travel", label: "Viagens", note: "Competições oficiais e off-seasons no globo" },
   { href: "/glossary", label: "Glossário", note: "O vocabulário da FRC explicado" },
 ] as const;
 

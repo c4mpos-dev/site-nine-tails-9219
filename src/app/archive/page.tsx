@@ -79,10 +79,10 @@ export default function ArchivePage() {
             <div className="p-6">
               <p className="kicker">Partidas · {home.city}</p>
               <h2 className="heading mt-2 text-3xl group-hover:text-accent">
-                Painel de embarque <span aria-hidden className="card-arrow">→</span>
+                Viagens <span aria-hidden className="card-arrow">→</span>
               </h2>
               <p className="mt-2 text-muted">
-                Todas as viagens de competição, de Brasília a Houston: {km.toLocaleString("pt-BR")} km na conta.
+                As competições oficiais e os off-seasons num globo em 3D, de Brasília a Houston: {km.toLocaleString("pt-BR")} km na conta.
               </p>
             </div>
           </Link>

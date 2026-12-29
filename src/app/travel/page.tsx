@@ -3,15 +3,37 @@ import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { FlapText } from "@/components/archive/FlapText";
-import { home, roundTripKm, trips } from "@/content/trips";
+import { TripGlobe, type GlobeTrip } from "@/components/travel/TripGlobe";
+import { distanceKm, home, roundTripKm, trips } from "@/content/trips";
+import { competitions } from "@/lib/events";
 
 export const metadata: Metadata = pageMeta({
-  title: "Painel de embarque",
-  description: "Todas as viagens de competição da Nine Tails #9219, saindo de Resende: de Brasília a Houston.",
+  title: "Viagens",
+  description: "As viagens da Nine Tails #9219 para as competições oficiais da FIRST e os off-seasons, saindo de Resende: de Brasília a Houston.",
   path: "/travel",
 });
 
-/** As viagens da equipe num painel de aeroporto. */
+const photos: Record<string, GlobeTrip["photo"]> = {
+  "2023-brasilia": { src: "/team/2023-brasilia-rookie-all-star.webp", alt: "A equipe na arquibancada em Brasília depois do Rookie All Star" },
+  "2023-houston": { src: "/team/2023-houston-equipe-bandeira.webp", alt: "A equipe com a bandeira do Brasil em Houston" },
+  "2023-rio": { src: "/team/2023-rio-engineering-award.webp", alt: "O troféu do Engineering Award com a quadra do Rio ao fundo", position: "50% 35%" },
+  "2024-brasilia": { src: "/team/2024-brasilia-estacao-pilotos.webp", alt: "A quadra da Regional do Brasil, com o número 9219 no painel" },
+  "2024-cuiaba": { src: "/team/2024-cuiaba-alianca-finalista.webp", alt: "A aliança finalista reunida em Cuiabá", position: "50% 70%" },
+  "2025-brasilia": { src: "/museu/25-bsb-arquibancada.webp", alt: "A equipe na arquibancada da regional de Brasília", position: "50% 72%" },
+  "2025-sao-paulo": { src: "/team/2025-sp-equipe-banner.webp", alt: "A equipe com a faixa da Nine Tails em São Paulo" },
+  "2026-sao-paulo": { src: "/team/2026-festival-sesi-equipe.webp", alt: "A equipe no Festival SESI de Educação, em São Paulo" },
+};
+/** Até essa distância em linha reta, a ida é desenhada pela estrada. */
+const ROAD_KM = 400;
+const stops: GlobeTrip[] = trips.flatMap((t) => {
+  const c = competitions.find((x) => x.key === t.key);
+  if (!c) return [];
+  const km = distanceKm(home, t);
+  const result = c.event.awards?.length ? c.event.awards.filter((a) => !a.startsWith("Wildcard")).join(", ") : c.event.result;
+  return [{ key: c.key, date: c.event.dates, city: t.city, event: t.event, result, lat: t.lat, lon: t.lon, km, road: km < ROAD_KM, roundTrip: roundTripKm(t), photo: photos[c.key] }];
+});
+
+/** As viagens da equipe: primeiro no globo, depois num painel de aeroporto. */
 export default function BoardingPage() {
   const done = trips.filter((t) => t.code !== "???");
   const totalKm = done.reduce((acc, t) => acc + roundTripKm(t), 0);
@@ -19,23 +41,35 @@ export default function BoardingPage() {
   const earthLaps = totalKm / 40075;
 
   return (
-    <section>
-      <Container className="py-14 sm:py-20">
+    <>
+      <Container className="pt-12 sm:pt-16">
         <nav aria-label="Trilha" className="mb-6 flex gap-2 text-sm text-muted">
           <Link href="/archive" className="hover:text-fg">
             Mais
           </Link>
           <span aria-hidden>/</span>
-          <span>Painel de embarque</span>
+          <span>Viagens</span>
         </nav>
-        <p className="kicker">Partidas · Origem {home.city} ({home.code})</p>
+        <p className="kicker">Viagens de competição</p>
         <h1 className="heading mt-3 text-5xl sm:text-7xl">Por onde a raposa passou</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          Cada competição começa numa estrada ou num aeroporto. Este é o painel de todas as viagens da equipe desde 2023.
+          Toda competição começa em Resende, numa estrada ou num aeroporto. Role para fazer as {stops.length} viagens com a gente.
         </p>
+        <p className="mt-4 max-w-2xl border-l-4 border-brand pl-4">
+          <strong>Aqui só entram as competições oficiais da FIRST e os off-seasons.</strong> As outras viagens da equipe, como eventos e competições não oficiais, ficam fora
+          do mapa e dos quilômetros.
+        </p>
+      </Container>
+
+      <TripGlobe trips={stops} home={home} totalKm={totalKm} />
+
+      <Container className="pb-14 sm:pb-20">
+        <h2 id="painel" className="heading scroll-mt-24 text-4xl">
+          Painel de embarque
+        </h2>
 
         {/* Painel */}
-        <div className="mt-10 overflow-x-auto rounded-lg border border-white/10 bg-black text-white shadow-[inset_0_0_60px_rgba(0,0,0,0.9)]">
+        <div className="mt-6 overflow-x-auto rounded-lg border border-white/10 bg-black text-white shadow-[inset_0_0_60px_rgba(0,0,0,0.9)]">
           <table className="w-full min-w-[760px] font-mono text-sm">
             <thead>
               <tr className="border-b border-white/10 text-left text-[0.7rem] uppercase tracking-[0.2em] text-[#b558c7]">
@@ -92,6 +126,6 @@ export default function BoardingPage() {
           </div>
         </dl>
       </Container>
-    </section>
+    </>
   );
 }
