@@ -185,7 +185,7 @@ export async function createMatch(
     });
 
     const wide = a.frame.aspect > 1.2;
-    const view: Shot = { az: rad(wide ? 16 : 52), el: rad(wide ? 34 : 38), at: at.set(0, wide ? 0.75 : 0.9, 0), box: wide ? [19.8, f.W, 2.5] : [20.4, f.W, 3.4] };
+    const view: Shot = { az: rad(wide ? 16 : 74), el: rad(wide ? 34 : 56), at: at.set(0, wide ? 0.75 : 0.9, 0), box: wide ? [19.8, f.W, 2.5] : [20.4, f.W, 3.4] };
     const drift = (1 - ease(clamp01((l + 0.6) / (REST + 0.6)))) * 0.35;
     a.look(view, view, 0, swing.now + swing.mouse - drift, swing.lift);
     a.renderer.render(scene, a.camera);
